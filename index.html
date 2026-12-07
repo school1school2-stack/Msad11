@@ -2302,19 +2302,6 @@
                 else grid2.appendChild(card);
             });
 
-                card.innerHTML = `
-                    <div class="mcq-q">
-                        <span class="q-num">${num}</span>
-                        <span>${item.q}</span>
-                    </div>
-                    <div class="mcq-options">${optsHTML}</div>
-                `;
-
-                if (idx < 6) grid1.appendChild(card);
-                else if (idx < 16) grid2.appendChild(card);
-                else grid3.appendChild(card);
-            });
-
             const tfList = document.getElementById("tf-list");
             tfList.innerHTML = "";
 
@@ -2444,6 +2431,15 @@
 
                 tfQuestions.forEach((item, idx) => {
                     const isRight = studentState.tf[idx] === item.ans;
+                    if (isRight) correctTotal++;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = `map-num-btn ${isRight ? "is-correct" : "is-wrong"}`;
+                    btn.textContent = idx + 1;
+                    btn.onclick = () => jumpFromMap("tf", idx);
+                    tfGrid.appendChild(btn);
+                });
+
                 const wrongTotal = 25 - correctTotal;
                 legendContainer.innerHTML = `
                     <span class="legend-item"><span class="legend-dot" style="background:#dcfce7; border:1.5px solid #16a34a;"></span> إجابة صحيحة (${correctTotal})</span>
@@ -2457,15 +2453,6 @@
                 legendContainer.innerHTML = `
                     <span class="legend-item"><span class="legend-dot" style="background:#dcfce7; border:1.5px solid #16a34a;"></span> مُجاب (${totalAns})</span>
                     <span class="legend-item"><span class="legend-dot" style="background:#fef3c7; border:1.5px solid #f59e0b;"></span> غير مُجاب (${25 - totalAns})</span>
-                `;
-            } else {
-                const mcqCount = Object.keys(studentState.mcq).length;
-                const tfCount = Object.keys(studentState.tf).length;
-                const totalAns = mcqCount + tfCount;
-
-                legendContainer.innerHTML = `
-                    <span class="legend-item"><span class="legend-dot" style="background:#dcfce7; border:1.5px solid #16a34a;"></span> مُجاب (${totalAns})</span>
-                    <span class="legend-item"><span class="legend-dot" style="background:#fef3c7; border:1.5px solid #f59e0b;"></span> غير مُجاب (${40 - totalAns})</span>
                 `;
 
                 mcqQuestions.forEach((_, idx) => {
