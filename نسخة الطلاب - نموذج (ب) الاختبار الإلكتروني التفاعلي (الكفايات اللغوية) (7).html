@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الاختبار الإلكتروني - نموذج (ب) - الكفايات اللغوية (أول ثانوي)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* المتغيرات اللونية الافتراضية لنموذج (ب) - أخضر زمردي مشرق */
+        :root {
+            --primary: #047857;
+            --primary-light: #ecfdf5;
+            --primary-soft: #f7fee7;
+            --primary-border: #6ee7b7;
+            --accent: #10b981;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --bg-page: #ffffff;
+            --ans-bg: #ecfdf5;
+            --ans-border: #10b981;
+            --ans-text: #047857;
+            --wrong-bg: #fef2f2;
+            --wrong-border: #ef4444;
+            --wrong-text: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        input {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif;
+            background-color: #cbd5e1;
+            color: var(--text-main);
+            line-height: 1.55;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            padding-bottom: 84px;
+        }
+
+        /* ================= شريط الأدوات العلوي للطالب ================= */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(6, 78, 59, 0.97);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            padding: 9px 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Noto Naskh Arabic', 'Amiri', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 9px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            color: #fff;
+            touch-action: manipulation;
+        }
+
+        .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+        .btn:active { transform: translateY(0); }
+
+        .btn-submit { background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 3px 10px rgba(37, 99, 235, 0.45); font-size: 14px; padding: 8px 18px; }
+        .btn-print { background: linear-gradient(135deg, #0d9488, #0f766e); box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4); }
+        .btn-sound { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 7px 10px; }
+
+        /* بوابة التحقق من هوية الطالب المصرّح له */
+        .access-gate-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 78, 59, 0.94);
+            backdrop-filter: blur(10px);
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .access-gate-overlay.hidden {
+            display: none !important;
+        }
+        .gate-card {
+            background: #ffffff;
+            border: 3px solid var(--primary);
+            border-radius: 22px;
+            max-width: 460px;
+            width: 100%;
+            padding: 26px 22px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+        }
+        .gate-input {
+            width: 100%;
+            font-family: 'Noto Naskh Arabic', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 11px 14px;
+            border: 2px solid var(--primary-border);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            outline: none;
+            text-align: center;
+            color: var(--text-main);
+        }
+        .gate-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+        }
+        .gate-error {
+            background: #fef2f2;
+            border: 1.5px solid #ef4444;
+            color: #b91c1c;
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 9px 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .gate-error.show {
+            display: block;
+        }
+
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(251, 191, 36, 0.7);
+            color: #fde68a;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-variant-numeric: tabular-nums;
+        }
+        .timer-badge.warning {
+            background: rgba(220, 38, 38, 0.3);
+            border-color: #f87171;
+            color: #fecaca;
+            animation: pulseWarn 1s infinite;
+        }
+        @keyframes pulseWarn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        .theme-picker {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        .theme-label { font-size: 12px; color: #d1fae5; margin-left: 4px; font-weight: 600; }
+        .theme-dot {
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.55);
+            cursor: pointer;
+            transition: transform 0.2s;
+            touch-action: manipulation;
+        }
+        .theme-dot:hover { transform: scale(1.2); border-color: #fff; }
+        .theme-dot.active { transform: scale(1.2); border: 2.5px solid #fbbf24; }
+
+        /* ================= شريط التقدم والتنقل السفلي ================= */
+        .bottom-progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(6, 78, 59, 0.97);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+        }
+
+        .progress-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            flex: 1;
+            max-width: 300px;
+            height: 9px;
+            background: rgba(255,255,255,0.18);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #34d399);
+            border-radius: 20px;
+            transition: width 0.35s ease;
+        }
+
+        .quick-nav-btns { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+        .nav-pill {
+            background: rgba(255,255,255,0.14);
+            color: #ecfdf5;
+            border: 1px solid rgba(255,255,255,0.22);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+            touch-action: manipulation;
+        }
+        .nav-pill:hover { background: var(--accent); color: #fff; }
+        .nav-pill.active-page-pill {
+            background: #2563eb;
+            border-color: #93c5fd;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.5);
+        }
+        .nav-pill-map {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff;
+            border: 1px solid #fde68a;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+        }
+
+        /* وضع العرض السريع صفحة بصفحة */
+        .pages-wrapper.single-page-view .a4-page { display: none; }
+        .pages-wrapper.single-page-view .a4-page.active-view {
+            display: flex;
+            animation: pageQuickFlip 0.22s ease-out;
+        }
+        @keyframes pageQuickFlip {
+            from { opacity: 0.35; transform: translateY(8px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ================= وضع التركيز الفردي (سؤال واحد فقط دون غيره) ================= */
+        .pages-wrapper.single-question-mode .a4-page {
+            display: none !important;
+            min-height: auto !important;
+        }
+        .pages-wrapper.single-question-mode .a4-page.active-focus-page {
+            display: flex !important;
+        }
+        .pages-wrapper.single-question-mode .mcq-item,
+        .pages-wrapper.single-question-mode .tf-item {
+            display: none !important;
+        }
+        .pages-wrapper.single-question-mode .mcq-item.active-single-q,
+        .pages-wrapper.single-question-mode .tf-item.active-single-q {
+            display: flex !important;
+            padding: 16px 18px !important;
+            gap: 12px !important;
+            animation: pageQuickFlip 0.2s ease-out;
+        }
+        .pages-wrapper.single-question-mode .mcq-item.active-single-q .mcq-q {
+            font-size: 15.5px !important;
+            padding: 10px 42px !important;
+            min-height: 44px !important;
+        }
+        .pages-wrapper.single-question-mode .mcq-item.active-single-q .opt {
+            font-size: 14px !important;
+            padding: 11px 13px !important;
+        }
+        .pages-wrapper.single-question-mode .tf-item.active-single-q .tf-text {
+            font-size: 15px !important;
+        }
+        .pages-wrapper.single-question-mode .tf-item.active-single-q .tf-btn {
+            font-size: 14.5px !important;
+            padding: 8px 20px !important;
+        }
+
+        .single-q-nav-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--primary-light);
+            border: 1.8px solid var(--primary);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-top: 10px;
+        }
+        .pages-wrapper.single-question-mode .a4-page.active-focus-page .single-q-nav-bar {
+            display: flex;
+        }
+        .pages-wrapper.single-question-mode .quick-page-switcher {
+            display: none !important;
+        }
+        .single-q-counter {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+        }
+        .btn-exit-focus {
+            background: #334155 !important;
+            color: #ffffff !important;
+            border-color: #334155 !important;
+        }
+
+        /* أزرار التنقل السريع أسفل كل صفحة */
+        .quick-page-switcher {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--primary-border);
+        }
+        .page-step-btn {
+            font-family: 'Noto Naskh Arabic', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1.5px solid var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.15s;
+            touch-action: manipulation;
+        }
+        .page-step-btn:hover { background: var(--primary); color: #fff; }
+        .page-step-btn.next-btn { background: var(--primary); color: #fff; }
+
+        .toast {
+            position: fixed;
+            bottom: 72px;
+            left: 16px;
+            right: 16px;
+            max-width: 420px;
+            margin: 0 auto;
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+            border-right: 4px solid #10b981;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(10px);
+            z-index: 2000;
+            text-align: center;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        /* ================= حاوية صفحات A4 ================= */
+        .pages-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .a4-page {
+            width: 210mm;
+            max-width: 100%;
+            min-height: 297mm;
+            background: var(--bg-page);
+            padding: 6.5mm 8mm;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid #cbd5e1;
+        }
+
+        .page-inner-frame {
+            border: 2.2px solid var(--primary);
+            box-shadow: inset 0 0 0 2.5px #ffffff, inset 0 0 0 3.8px var(--primary-border);
+            border-radius: 16px;
+            flex: 1;
+            width: 100%;
+            padding: 10px 13px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            background: radial-gradient(circle at top left, var(--primary-light) 0%, #ffffff 28%, #ffffff 72%, var(--primary-soft) 100%);
+        }
+
+        .page-top-block { flex-shrink: 0; }
+
+        /* ================= الترويسة الرسمية ================= */
+        .official-header {
+            display: grid;
+            grid-template-columns: 1.25fr 0.7fr 1.25fr;
+            gap: 12px;
+            align-items: stretch;
+            margin-bottom: 8px;
+        }
+
+        .header-col { font-size: 13.5px; line-height: 1.65; }
+
+        .header-right {
+            background: #ffffff;
+            border: 1.6px solid var(--primary-border);
+            border-right: 4.5px solid var(--primary);
+            border-radius: 12px;
+            padding: 8px 14px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .header-right p { margin: 1.5px 0; }
+        .header-right p span.val { font-weight: 800; color: var(--primary); }
+
+        .header-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--primary-light);
+            border: 1.5px solid var(--primary-border);
+            border-radius: 14px;
+            padding: 6px 8px;
+        }
+
+        .emblem-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 1.8px var(--primary), 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .dept-title { font-size: 13px; font-weight: 800; color: var(--primary); }
+
+        .header-left {
+            background: #ffffff;
+            border: 1.6px solid var(--primary-border);
+            border-left: 4.5px solid var(--primary);
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-table { width: 100%; border-collapse: collapse; }
+        .info-table td { padding: 1.5px 3px; font-weight: 700; }
+        .info-table td:last-child { text-align: left; color: var(--primary); font-weight: 800; }
+
+        .header-reviewers-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .reviewer-card {
+            background: #ffffff;
+            border: 1.5px solid var(--primary-border);
+            border-radius: 10px;
+            padding: 5.5px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.8px;
+        }
+
+        .reviewer-info { display: flex; align-items: center; gap: 6px; }
+        .reviewer-role {
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 1px 8px;
+            border-radius: 6px;
+        }
+        .reviewer-name { font-weight: 800; color: var(--text-main); }
+        .reviewer-sign { font-size: 11.8px; font-weight: 600; color: var(--text-muted); }
+
+        /* ================= حقول بيانات الطالب ================= */
+        .student-info-bar {
+            background: var(--primary-light);
+            border: 1.8px solid var(--primary);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .student-field { display: flex; align-items: center; gap: 8px; flex: 2.4; }
+        .student-field.class-field { flex: 1.3; min-width: 190px; }
+
+        .field-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .student-input {
+            flex: 1;
+            font-family: 'Noto Naskh Arabic', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            background: #ffffff;
+            border: 1.5px solid var(--primary-border);
+            border-radius: 8px;
+            padding: 5px 10px;
+            outline: none;
+            width: 100%;
+        }
+        .student-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+        .student-input::placeholder { color: #94a3b8; font-weight: 500; font-size: 13px; }
+
+        .exam-banner {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .exam-banner .badge {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 1.5px 10px;
+            border-radius: 20px;
+            font-size: 10.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .instructions-bar {
+            background: #ffffff;
+            border: 1.3px solid var(--primary-border);
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 7px;
+        }
+
+        .question-section-header {
+            background: linear-gradient(180deg, #fffbeb 0%, var(--primary-light) 100%);
+            border: 1.8px solid var(--primary);
+            padding: 6px 14px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .question-section-header h2 { font-size: 12.5px; font-weight: 800; color: var(--primary); }
+        .score-box {
+            background: #ffffff;
+            color: var(--primary);
+            border: 1.6px solid var(--primary);
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 2px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* ================= السؤال الأول: اختيار من متعدد ================= */
+        .mcq-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            flex: 1 1 auto;
+            padding: 3px 0;
+        }
+
+        .mcq-item {
+            break-inside: avoid;
+            padding: 7px 11px 8px;
+            background-color: #fffbeb;
+            border: 1.8px solid #f59e0b;
+            border-top: 3.5px solid #d97706;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08);
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .mcq-item .mcq-q {
+            background-color: #fef3c7;
+            border-color: #fcd34d;
+        }
+        .mcq-item .q-num {
+            background: #d97706;
+        }
+
+        /* حالة السؤال المُجاب */
+        .mcq-item.answered {
+            background-color: #f0fdf4 !important;
+            border-color: #16a34a !important;
+            border-top: 3.5px solid #15803d !important;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.12) !important;
+        }
+        .mcq-item.answered .mcq-q {
+            background-color: #dcfce7 !important;
+            border-color: #86efac !important;
+        }
+        .mcq-item.answered .q-num {
+            background: #16a34a !important;
+        }
+
+        #page1 .mcq-container { justify-content: space-evenly; gap: 10px; }
+        #page1 .mcq-item { padding: 8px 13px 9px; gap: 7px; }
+        #page1 .mcq-q { font-size: 13.5px; line-height: 1.48; padding: 4px 36px; }
+        #page1 .opt { font-size: 12.2px; padding: 6px 9px; line-height: 1.38; }
+
+        #page2 .mcq-container, #page3 .mcq-container { justify-content: space-between; gap: 6px; }
+        #page2 .mcq-item, #page3 .mcq-item { padding: 5px 10px 6px; gap: 5px; }
+        #page2 .mcq-q, #page3 .mcq-q { font-size: 12.4px; line-height: 1.38; padding: 3px 32px; min-height: 25px; }
+        #page2 .q-num, #page3 .q-num { min-width: 21px; height: 21px; font-size: 10.5px; }
+        #page2 .mcq-options, #page3 .mcq-options { gap: 6px; }
+        #page2 .opt, #page3 .opt { font-size: 11.2px; padding: 4.5px 7px; line-height: 1.3; gap: 5px; }
+        #page2 .opt-letter, #page3 .opt-letter { width: 19px; height: 19px; min-width: 19px; font-size: 10.5px; }
+
+        .mcq-q {
+            font-size: 12.8px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.44;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            min-height: 26px;
+            padding: 3.5px 34px;
+            background-color: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .mcq-q .q-num { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); }
+
+        .mcq-options {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 7px;
+            width: 100%;
+        }
+
+        .opt {
+            font-size: 11.4px;
+            font-weight: 700;
+            color: #0f172a;
+            padding: 5.5px 8px;
+            border-radius: 9px;
+            background: #ffffff;
+            border: 1.5px solid var(--primary-border);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: right;
+            width: 100%;
+            gap: 6px;
+            line-height: 1.32;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            touch-action: manipulation;
+        }
+
+        body:not(.exam-submitted) .opt:hover {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .opt-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 21px;
+            height: 21px;
+            min-width: 21px;
+            border-radius: 50%;
+            border: 1.6px solid var(--primary);
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-size: 10.5px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .opt.user-selected {
+            background-color: #dcfce7 !important;
+            border: 2px solid #16a34a !important;
+            color: #14532d !important;
+            font-weight: 800 !important;
+        }
+        .opt.user-selected .opt-letter {
+            background-color: #16a34a !important;
+            border-color: #16a34a !important;
+            color: #ffffff !important;
+        }
+
+        /* حالات التصحيح بعد تسليم الطالب فقط */
+        body.exam-submitted .opt.graded-correct {
+            background-color: var(--ans-bg) !important;
+            border: 2px solid var(--ans-border) !important;
+            color: var(--ans-text) !important;
+            font-weight: 800 !important;
+        }
+        body.exam-submitted .opt.graded-correct .opt-letter {
+            background-color: var(--ans-border) !important;
+            border-color: var(--ans-border) !important;
+            color: #ffffff !important;
+        }
+
+        body.exam-submitted .opt.user-wrong {
+            background-color: var(--wrong-bg) !important;
+            border: 2px solid var(--wrong-border) !important;
+            color: var(--wrong-text) !important;
+            text-decoration: line-through;
+        }
+        body.exam-submitted .opt.user-wrong .opt-letter {
+            background-color: var(--wrong-border) !important;
+            border-color: var(--wrong-border) !important;
+            color: #ffffff !important;
+        }
+
+        /* ================= السؤال الثاني: صح أم خطأ ================= */
+        .tf-list {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            flex: 1 1 auto;
+            gap: 8px;
+            padding: 4px 0;
+        }
+
+        .tf-item {
+            break-inside: avoid;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 44px;
+            padding: 6px 14px;
+            background-color: #fffbeb;
+            border: 1.8px solid #f59e0b;
+            border-right: 4.5px solid #d97706;
+            border-radius: 11px;
+            font-size: 13.2px;
+            gap: 10px;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .tf-item .q-num { background: #d97706; }
+
+        .tf-item.answered {
+            background-color: #f0fdf4 !important;
+            border-color: #16a34a !important;
+            border-right: 4.5px solid #15803d !important;
+        }
+        .tf-item.answered .q-num { background: #16a34a !important; }
+
+        .tf-text {
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: right;
+            position: relative;
+            min-height: 26px;
+            padding-right: 32px;
+            padding-left: 8px;
+            flex: 1;
+            line-height: 1.38;
+        }
+        .tf-text .q-num { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+
+        .tf-interactive-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+        .tf-btn {
+            font-family: 'Noto Naskh Arabic', sans-serif;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 20px;
+            border: 1.6px solid var(--primary-border);
+            background: #ffffff;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.18s ease;
+            touch-action: manipulation;
+        }
+
+        body:not(.exam-submitted) .tf-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .tf-btn.selected-true, .tf-btn.selected-false {
+            background: #16a34a !important;
+            border-color: #16a34a !important;
+            color: #ffffff !important;
+        }
+
+        body.exam-submitted .tf-btn.graded-correct-tf {
+            background: var(--ans-border) !important;
+            border-color: var(--ans-border) !important;
+            color: #ffffff !important;
+        }
+
+        body.exam-submitted .tf-btn.user-wrong-tf {
+            background: var(--wrong-border) !important;
+            border-color: var(--wrong-border) !important;
+            color: #ffffff !important;
+            text-decoration: line-through;
+        }
+
+        /* ================= نوافذ المراجعة والنتيجة ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .result-card {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 540px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+            border: 3px solid var(--primary);
+        }
+
+        .result-header-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 30px;
+        }
+
+        .result-title { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+        .result-student-name { font-size: 15px; font-weight: 700; color: var(--text-muted); margin-bottom: 14px; }
+
+        .score-circle-box {
+            background: linear-gradient(135deg, var(--primary-light), #ffffff);
+            border: 2px solid var(--primary-border);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .big-score { font-size: 38px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+        .grade-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 800;
+            background: var(--ans-bg);
+            color: var(--ans-text);
+            border: 1.5px solid var(--ans-border);
+        }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+        .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 4px; }
+        .stat-val { font-size: 17px; font-weight: 800; }
+        .stat-lbl { font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
+
+        .modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+        .unanswered-list-box {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+            max-height: 220px;
+            overflow-y: auto;
+            text-align: right;
+        }
+        .unanswered-group-title { font-size: 13px; font-weight: 800; color: #b45309; margin-bottom: 6px; }
+        .unanswered-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .q-jump-pill {
+            background: #ffffff;
+            border: 1.5px solid #d97706;
+            color: #b45309;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.15s;
+            touch-action: manipulation;
+        }
+        .q-jump-pill:hover { background: #d97706; color: #ffffff; }
+
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            flex-wrap: wrap;
+        }
+        .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+        .legend-dot { width: 13px; height: 13px; border-radius: 4px; }
+        .map-grid-pills {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .map-num-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 8px 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1.5px solid;
+            transition: transform 0.15s;
+            touch-action: manipulation;
+        }
+        .map-num-btn:hover { transform: scale(1.06); }
+        .map-num-btn.is-answered { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+        .map-num-btn.is-unanswered { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+        .map-num-btn.is-correct { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+        .map-num-btn.is-wrong { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+
+        /* تمييز بطاقة السؤال في الورقة بعد التصحيح */
+        body.exam-submitted .mcq-item.card-wrong,
+        body.exam-submitted .tf-item.card-wrong {
+            background-color: #fef2f2 !important;
+            border-color: #ef4444 !important;
+            border-top-color: #dc2626 !important;
+            border-right-color: #dc2626 !important;
+        }
+        body.exam-submitted .mcq-item.card-wrong .mcq-q {
+            background-color: #fee2e2 !important;
+            border-color: #fca5a5 !important;
+        }
+        body.exam-submitted .mcq-item.card-wrong .q-num,
+        body.exam-submitted .tf-item.card-wrong .q-num {
+            background: #dc2626 !important;
+        }
+
+        @keyframes highlightPulse {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8); border-color: #f59e0b; }
+            50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.25); border-color: #d97706; }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        .highlight-question { animation: highlightPulse 1.4s ease-out 2; }
+
+        .page-footer-mini {
+            text-align: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--primary);
+            border-top: 1px dashed var(--primary-border);
+            padding-top: 4px;
+            margin-top: 4px;
+            display: flex;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        /* ================= إعدادات الطباعة ================= */
+        @page { size: A4 portrait; margin: 0; }
+        @media print {
+            body { background: #fff !important; color: #000 !important; margin: 0 !important; padding: 0 !important; }
+            .toolbar, .toast, .bottom-progress-bar, .modal-overlay, .quick-page-switcher, .single-q-nav-bar { display: none !important; }
+            .pages-wrapper, .pages-wrapper.single-page-view, .pages-wrapper.single-question-mode { padding: 0 !important; gap: 0 !important; display: block !important; }
+            .a4-page, .pages-wrapper.single-page-view .a4-page, .pages-wrapper.single-question-mode .a4-page {
+                display: flex !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                min-height: 297mm !important;
+                margin: 0 !important;
+                padding: 6.5mm 8mm !important;
+                box-shadow: none !important;
+                border: none !important;
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+            .pages-wrapper.single-question-mode .mcq-item,
+            .pages-wrapper.single-question-mode .tf-item {
+                display: flex !important;
+            }
+            .page-inner-frame { border: 2.5px solid #000 !important; background: #fff !important; height: 100% !important; }
+            .mcq-item, .tf-item { background: #fff !important; border: 1.4px solid #000 !important; }
+            .a4-page:last-child { page-break-after: auto !important; break-after: auto !important; }
+        }
+
+        /* ================= التوافق المتكامل مع الآيباد والأجهزة اللوحية والجوال ================= */
+        @media (max-width: 1024px) {
+            .pages-wrapper { padding: 14px 12px; }
+            .a4-page { width: 100%; min-height: auto; padding: 12px; }
+            .mcq-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .opt { font-size: 13px !important; padding: 9px 11px !important; }
+            .mcq-q { font-size: 14px !important; }
+            .tf-btn { padding: 7px 16px; font-size: 13.5px; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding-bottom: 96px; }
+            .toolbar { padding: 8px 10px; justify-content: center; }
+            .toolbar-group { width: 100%; justify-content: space-between; }
+            .btn-submit { flex: 1; font-size: 13px; padding: 8px 10px; }
+            .theme-picker { width: 100%; justify-content: center; }
+
+            .pages-wrapper { padding: 10px 8px; }
+            .a4-page { padding: 6px; border-radius: 10px; }
+            .page-inner-frame { padding: 10px 9px; border-radius: 12px; }
+
+            .official-header { grid-template-columns: 1fr; gap: 8px; }
+            .header-right, .header-left, .header-center { padding: 8px 10px; font-size: 12.5px; }
+            .header-reviewers-bar { grid-template-columns: 1fr; gap: 6px; }
+            .student-info-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; }
+            .student-field, .student-field.class-field { width: 100%; min-width: 0; }
+
+            .exam-banner { flex-direction: column; text-align: center; padding: 8px 10px; font-size: 12.5px; }
+            .instructions-bar { flex-direction: column; text-align: center; font-size: 11.5px; }
+            .question-section-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+
+            .mcq-options { grid-template-columns: 1fr !important; gap: 7px !important; }
+            .mcq-item { padding: 9px 10px !important; }
+            .mcq-q { font-size: 13.5px !important; padding: 6px 34px 6px 10px !important; text-align: right !important; justify-content: flex-start !important; }
+            .opt { font-size: 13px !important; padding: 9px 10px !important; }
+
+            .tf-item { flex-direction: column; align-items: stretch; padding: 9px 10px; gap: 8px; }
+            .tf-text { font-size: 13.5px; padding-left: 0; }
+            .tf-interactive-btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
+            .tf-btn { width: 100%; padding: 8px; font-size: 13.5px; }
+
+            .bottom-progress-bar { flex-direction: column; padding: 7px 10px; gap: 6px; }
+            .progress-info { width: 100%; justify-content: space-between; font-size: 12px; }
+            .progress-track { max-width: 100%; width: 100%; height: 7px; }
+            .quick-nav-btns { width: 100%; justify-content: space-between; gap: 4px; }
+            .nav-pill { flex: 1; text-align: center; padding: 5px 4px; font-size: 11px; }
+            .nav-pill-map { flex: 1.5; justify-content: center; }
+
+            .quick-page-switcher { flex-wrap: wrap; }
+            .page-step-btn { flex: 1; text-align: center; padding: 8px 10px; font-size: 12.5px; }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+    <!-- بوابة التحقق من اسم الطالب وآخر 4 أرقام من هويته -->
+    <div class="access-gate-overlay" id="studentAccessGate">
+        <div class="gate-card">
+            <div class="result-header-icon">🔒</div>
+            <h2 class="result-title">بوابة دخول الاختبار - نموذج (ب)</h2>
+            <p class="result-student-name" style="margin-bottom: 14px;">للطالب: أدخل اسمك وآخر 4 أرقام من هويتك الوطنية.<br>للمصحح أو المراجع: أدخل اسمك فقط لعرض النتائج والتقارير.</p>
+            
+            <input type="text" id="gateNameInput" class="gate-input" placeholder="اكتب اسمك هنا..." onkeydown="if(event.key==='Enter') verifyStudentAccess()">
+            <input type="tel" id="gateIdInput" class="gate-input" inputmode="numeric" maxlength="4" placeholder="آخر 4 أرقام من الهوية (للطلاب فقط)..." onkeydown="if(event.key==='Enter') verifyStudentAccess()">
+            
+            <div class="gate-error" id="gateErrorMsg">⛔ عذراً، البيانات المدخلة غير صحيحة!</div>
+            
+            <button type="button" class="btn btn-submit" style="width: 100%; padding: 11px; font-size: 15px;" onclick="verifyStudentAccess()">
+                <span>التحقق والدخول ⬅</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- لوحة تقارير ونتائج الطلاب الخاصة بالمصحح والمراجع -->
+    <div class="modal-overlay" id="teacherReportModal" style="z-index: 6000;">
+        <div class="result-card" style="max-width: 680px; text-align: right;">
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--primary-border); padding-bottom: 10px; margin-bottom: 12px;">
+                <div>
+                    <h2 class="result-title" style="margin-bottom: 2px;">📊 سجل نتائج وتقارير الطلاب - نموذج (ب)</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); font-weight: 700;" id="teacherWelcomeTitle">مرحباً بك</p>
+                </div>
+                <span style="background: var(--primary-light); color: var(--primary); border: 1.5px solid var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 800;">الشعبة: 1 / 7</span>
+            </div>
+
+            <div style="overflow-x: auto; margin-bottom: 14px; border: 1.5px solid var(--primary-border); border-radius: 12px;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: center;">
+                    <thead>
+                        <tr style="background: var(--primary); color: #ffffff;">
+                            <th style="padding: 8px;">م</th>
+                            <th style="padding: 8px; text-align: right;">اسم الطالب</th>
+                            <th style="padding: 8px;">رقم الهوية</th>
+                            <th style="padding: 8px;">الحالة</th>
+                            <th style="padding: 8px;">الدرجة</th>
+                            <th style="padding: 8px;">التقدير</th>
+                            <th style="padding: 8px;">الزمن</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacherReportTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-submit" onclick="copyTeacherFullReport()">
+                    <span>📋 نسخ التقرير الشامل</span>
+                </button>
+                <button type="button" class="btn btn-print" onclick="window.print()">
+                    <span>🖨️ طباعة التقرير</span>
+                </button>
+                <button type="button" class="btn" style="background: #475569;" onclick="closeTeacherReportModal()">
+                    <span>خروج إلى البوابة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط الأدوات العلوي للطالب -->
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <button class="btn btn-submit" id="submitExamBtn" onclick="submitExam()">
+                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>إنهاء الاختبار وعرض النتيجة</span>
+            </button>
+
+            <div class="timer-badge" id="timerDisplay" title="الوقت المتبقي للاختبار">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="timerText">120:00</span>
+            </div>
+
+            <button class="btn btn-print" onclick="window.print()" title="طباعة ورقة الاختبار">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>طباعة</span>
+            </button>
+
+            <button class="btn" style="background: linear-gradient(135deg, #dc2626, #b91c1c); box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4);" onclick="exitAndResetExam()" title="الخروج إلى البوابة والبدء من الصفر عند الدخول">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>خروج</span>
+            </button>
+
+            <button class="btn btn-sound" id="soundToggleBtn" onclick="toggleSound()" title="تفعيل/كتم الصوت">🔊</button>
+        </div>
+
+        <div class="theme-picker" id="themePicker">
+            <span class="theme-label">مظهر الورقة:</span>
+        </div>
+    </div>
+
+    <!-- شريط التقدم والتنقل السريع السفلي -->
+    <div class="bottom-progress-bar">
+        <div class="progress-info">
+            <span>الإنجاز:</span>
+            <span id="answeredCountText" style="color: #6ee7b7;">0 / 25</span>
+            <span id="progressPercentText" style="color: #fde68a;">(0%)</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+        <div class="quick-nav-btns">
+            <button class="nav-pill nav-pill-map" onclick="openQuestionMapModal()" title="اضغط على رقم السؤال لعرضه وحده والتنقل السريع">
+                <span>📋 الأسئلة</span>
+                <span id="remainingBadge" style="background: rgba(0,0,0,0.28); padding: 1px 6px; border-radius: 10px; font-size: 11px;">متبقي 25</span>
+            </button>
+            <button class="nav-pill active-page-pill" id="nav-pill-page1" onclick="switchToPage('page1')">ص 1</button>
+            <button class="nav-pill" id="nav-pill-page2" onclick="switchToPage('page2')">ص 2</button>
+            <button class="nav-pill" id="nav-pill-page3" onclick="switchToPage('page3')">ص 3</button>
+            <button class="nav-pill" id="toggleAllPagesBtn" onclick="toggleAllPagesView()" title="عرض كل الصفحات أو صفحة بصفحة">عرض الكل</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toastMsg">تم حفظ الإجابة</div>
+
+    <!-- نافذة النتيجة النهائية للطالب -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="result-card">
+            <div class="result-header-icon" id="resultEmoji">🏆</div>
+            <h2 class="result-title">نتيجة الاختبار الإلكتروني - نموذج (ب)</h2>
+            <p class="result-student-name" id="modalStudentInfo">الطالب: غير محدد</p>
+
+            <div class="score-circle-box">
+                <div style="font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">الدرجة النهائية المستحقة</div>
+                <div class="big-score"><span id="modalScore">0</span> <span style="font-size: 22px; color: var(--text-muted);">/ 25</span></div>
+                <div class="grade-badge" id="modalGrade">ممتاز</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-val" style="color: #10b981;" id="modalCorrectCount">0</div>
+                    <div class="stat-lbl">إجابات صحيحة</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val" style="color: #ef4444;" id="modalWrongCount">0</div>
+                    <div class="stat-lbl">إجابات خاطئة</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val" style="color: var(--primary);" id="modalTimeTaken">00:00</div>
+                    <div class="stat-lbl">الزمن المستغرق</div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-submit" onclick="copyResultForTeacher()">
+                    <span>📋 نسخ النتيجة لإرسالها للمعلم</span>
+                </button>
+                <button class="btn btn-print" onclick="closeModalAndReview()">
+                    <span>مراجعة إجاباتي</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تنبيه الأسئلة غير المجابة قبل التسليم -->
+    <div class="modal-overlay" id="unansweredModal">
+        <div class="result-card" style="border-color: #f59e0b;">
+            <div class="result-header-icon" style="background: #fffbeb; color: #d97706; border-color: #f59e0b;">⚠️</div>
+            <h2 class="result-title" style="color: #b45309;">تنبيه: توجد أسئلة لم تُجب عنها!</h2>
+            <p class="result-student-name" id="unansweredSummaryText">بقي لديك أسئلة بدون إجابة، انقر على رقم أي سؤال للانتقال إليه مباشرة:</p>
+
+            <div class="unanswered-list-box" id="unansweredListContainer"></div>
+
+            <div class="modal-actions">
+                <button class="btn btn-print" onclick="closeUnansweredModal()">
+                    <span>العودة لإكمال الحل</span>
+                </button>
+                <button class="btn btn-reset-exam" onclick="confirmForceSubmit()">
+                    <span>تسليم الاختبار رغم النقص</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة خريطة الأسئلة السريعة -->
+    <div class="modal-overlay" id="questionMapModal">
+        <div class="result-card">
+            <h2 class="result-title">خريطة الأسئلة السريعة - نموذج (ب)</h2>
+            <p class="result-student-name" style="margin-bottom: 10px;">انقر على رقم السؤال لعرضه وحده ثم التنقل للتالي</p>
+
+            <div class="map-legend" id="mapLegendContainer">
+                <span class="legend-item"><span class="legend-dot" style="background:#dcfce7; border:1.5px solid #16a34a;"></span> مُجاب (<span id="mapAnsweredNum">0</span>)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#fef3c7; border:1.5px solid #f59e0b;"></span> غير مُجاب (<span id="mapUnansweredNum">25</span>)</span>
+            </div>
+
+            <div class="unanswered-list-box" style="background: #f8fafc; border-color: var(--primary-border); max-height: 290px;">
+                <div class="unanswered-group-title" style="color: var(--primary);">السؤال الأول: الاختيار من متعدد (1 - 15)</div>
+                <div class="map-grid-pills" id="mapMcqGrid"></div>
+
+                <div class="unanswered-group-title" style="color: var(--primary); margin-top: 8px;">السؤال الثاني: الصح والخطأ (1 - 10)</div>
+                <div class="map-grid-pills" id="mapTfGrid"></div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-print" onclick="closeQuestionMapModal()">
+                    <span>إغلاق القائمة</span>
+                </button>
+                <button class="btn btn-submit" id="showAllQuestionsBtn" onclick="exitSingleQuestionMode(true)" style="display:none;">
+                    <span>إظهار جميع الأسئلة معاً</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- حاوية صفحات الاختبار -->
+    <div class="pages-wrapper single-page-view" id="pagesWrapper">
+
+        <!-- ==================== الصفحة الأولى ==================== -->
+        <section class="a4-page active-view" id="page1">
+            <div class="page-inner-frame">
+                <div class="page-top-block">
+                    <header class="official-header">
+                        <div class="header-col header-right">
+                            <p>المملكة العربية السعودية</p>
+                            <p>وزارة التعليم - الإدارة العامة للتعليم</p>
+                            <p>المدرسة: <span class="val">ثانوية الأمير عبد المجيد</span></p>
+                            <p>الفصل الدراسي: <span class="val">الأول (1448هـ)</span></p>
+                        </div>
+
+                        <div class="header-col header-center">
+                            <div class="emblem-box">
+                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                    <path d="M12 7v4"></path>
+                                </svg>
+                            </div>
+                            <span class="dept-title">قسم اللغة العربية</span>
+                            <span style="font-size: 10px; color: var(--text-muted);">المسار المشترك</span>
+                        </div>
+
+                        <div class="header-col header-left">
+                            <table class="info-table">
+                                <tr><td>المادة:</td><td>الكفايات اللغوية (1)</td></tr>
+                                <tr><td>الصف الدراسي:</td><td>الأول الثانوي</td></tr>
+                                <tr><td>المحتوى:</td><td>الوحدة 1 و 2</td></tr>
+                                <tr><td>النموذج:</td><td>نموذج ( ب )</td></tr>
+                                <tr><td>الدرجة الكلية:</td><td id="headerScoreDisplay">25 درجة</td></tr>
+                            </table>
+                        </div>
+                    </header>
+
+                    <div class="header-reviewers-bar">
+                        <div class="reviewer-card">
+                            <div class="reviewer-info">
+                                <span class="reviewer-role">المعلّم المصحّح:</span>
+                                <span class="reviewer-name">أ. مساعد السعدان</span>
+                            </div>
+                            <span class="reviewer-sign">التصحيح: إلكتروني آلي</span>
+                        </div>
+                        <div class="reviewer-card">
+                            <div class="reviewer-info">
+                                <span class="reviewer-role">المعلّم المراجع:</span>
+                                <span class="reviewer-name">أ. عبدالعزيز الفيفي</span>
+                            </div>
+                            <span class="reviewer-sign">الاعتماد: معتمد ✓</span>
+                        </div>
+                    </div>
+
+                    <!-- بيانات الطالب الإلزامية -->
+                    <div class="student-info-bar">
+                        <div class="student-field">
+                            <span class="field-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            </span>
+                            <label for="studentNameInput">اسم الطالب:</label>
+                            <input type="text" id="studentNameInput" class="student-input" readonly style="background: #f1f5f9; cursor: not-allowed;">
+                        </div>
+                        <div class="student-field class-field">
+                            <span class="field-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                            </span>
+                            <label for="studentClassInput">الشعبة:</label>
+                            <input type="text" id="studentClassInput" class="student-input" readonly style="background: #f1f5f9; cursor: not-allowed;">
+                        </div>
+                    </div>
+
+                    <div class="exam-banner">
+                        <span class="badge">نموذج الطلاب ( ب )</span>
+                        <span>✦ اختبار الوحدتين الأولى والثانية - الكفايات اللغوية (أول ثانوي) ✦</span>
+                        <span class="badge">25 فقرة</span>
+                    </div>
+
+                    <div class="instructions-bar">
+                        <span>✨ تعليمات: يشمل الاختبار الوحدة الأولى (النحوية) والثانية (الإملائية)، اختر الإجابة الصحيحة ثم اضغط (إنهاء الاختبار).</span>
+                        <span style="color: var(--primary);">بالتوفيق</span>
+                    </div>
+
+                    <div class="question-section-header">
+                        <h2>السؤال الأول: اختر الإجابة الصحيحة بالنقر على الخيار المناسب لكل فقرة مما يلي (لكل فقرة درجة واحدة):</h2>
+                        <div class="score-box" id="q1ScoreBox">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 15</div>
+                    </div>
+                </div>
+
+                <div class="mcq-container" id="mcq-grid-1"></div>
+
+                <div class="single-q-nav-bar" id="singleQNav-page1"></div>
+
+                <div class="quick-page-switcher">
+                    <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">الصفحة 1 من 3</span>
+                    <button type="button" class="page-step-btn next-btn" onclick="switchToPage('page2')">الصفحة التالية (7 - 15) ⬅</button>
+                </div>
+
+                <div class="page-footer-mini">
+                    <span>يتبع في الصفحة الثانية ⬅</span>
+                    <span>الصفحة ( 1 ) من ( 3 )</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== الصفحة الثانية ==================== -->
+        <section class="a4-page" id="page2">
+            <div class="page-inner-frame">
+                <div class="page-top-block">
+                    <div class="question-section-header">
+                        <h2>تابع السؤال الأول: اختر الإجابة الصحيحة بالنقر على الخيار المناسب لكل فقرة مما يلي:</h2>
+                        <div class="score-box">تابع ( 7 - 15 )</div>
+                    </div>
+                </div>
+
+                <div class="mcq-container" id="mcq-grid-2"></div>
+
+                <div class="single-q-nav-bar" id="singleQNav-page2"></div>
+
+                <div class="quick-page-switcher">
+                    <button type="button" class="page-step-btn" onclick="switchToPage('page1')">➡ الصفحة السابقة (1 - 6)</button>
+                    <button type="button" class="page-step-btn next-btn" onclick="switchToPage('page3')">السؤال الثاني (صح وخطأ) ⬅</button>
+                </div>
+
+                <div class="page-footer-mini">
+                    <span>يتبع في الصفحة الثالثة ⬅</span>
+                    <span>الصفحة ( 2 ) من ( 3 )</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== الصفحة الثالثة (السؤال الثاني: 10 فقرات صح وخطأ) ==================== -->
+        <section class="a4-page" id="page3">
+            <div class="page-inner-frame">
+                <div class="page-top-block">
+                    <div class="question-section-header">
+                        <h2>السؤال الثاني: اختر (صح ✓) للعبارة الصحيحة، أو (خطأ ✗) للعبارة الخاطئة لكل فقرة مما يلي (لكل فقرة درجة واحدة):</h2>
+                        <div class="score-box" id="q2ScoreBox">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 10</div>
+                    </div>
+                </div>
+
+                <div class="tf-list" id="tf-list"></div>
+
+                <div class="single-q-nav-bar" id="singleQNav-page3"></div>
+
+                <div class="quick-page-switcher">
+                    <button type="button" class="page-step-btn" onclick="switchToPage('page2')">➡ الصفحة السابقة (7 - 15)</button>
+                    <button type="button" class="page-step-btn next-btn" style="background: #2563eb; border-color: #2563eb;" onclick="submitExam()">إنهاء الاختبار وعرض النتيجة ✓</button>
+                </div>
+
+                <div class="page-top-block">
+                    <div style="display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; align-items: stretch; margin-top: 6px; margin-bottom: 2px;">
+                        <div class="reviewer-card" style="flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding: 6px 10px;">
+                            <div class="reviewer-info">
+                                <span class="reviewer-role">المعلّم المصحّح:</span>
+                                <span class="reviewer-name">أ. مساعد السعدان</span>
+                            </div>
+                            <span class="reviewer-sign">رصد الدرجة: إلكتروني آلي</span>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; background: var(--primary-light); border: 1.5px solid var(--primary-border); border-radius: 10px;">
+                            <div style="font-weight: 800; color: var(--primary); font-size: 12.5px;">✦ انتهت أسئلة نموذج (ب) بحمد الله ✦</div>
+                            <button onclick="submitExam()" style="margin-top: 4px; background: var(--primary); color: #fff; border: none; padding: 4px 14px; border-radius: 15px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;">
+                                اعتمد إجاباتك واعرض النتيجة الآن ⬅
+                            </button>
+                        </div>
+
+                        <div class="reviewer-card" style="flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding: 6px 10px;">
+                            <div class="reviewer-info">
+                                <span class="reviewer-role">المعلّم المراجع:</span>
+                                <span class="reviewer-name">أ. عبدالعزيز الفيفي</span>
+                            </div>
+                            <span class="reviewer-sign">الاعتماد: معتمد ✓</span>
+                        </div>
+                    </div>
+
+                    <div class="page-footer-mini">
+                        <span>نهاية الأسئلة - نموذج (ب)</span>
+                        <span>الصفحة ( 3 ) من ( 3 )</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /* =========================================================================
+           قائمة الطلاب المصرّح لهم بدخول الاختبار - نموذج (ب) (الشعبة: 1 / 7)
+           ========================================================================= */
+        const allowedStudentsList = [
+            { name: "صالح علي صالح صفحي", id: "1071516544", classSection: "1 / 7" },
+            { name: "عبدالله احمد محمد حدادي", id: "1034974293", classSection: "1 / 7" },
+            { name: "عبدالله يحي حسن سفياني", id: "1099945543", classSection: "1 / 7" },
+            { name: "ماجد خليفه مرضي الدوسري", id: "1077778577", classSection: "1 / 7" }
+        ];
+
+        /* قائمة المصحح والمراجع المصرّح لهما بالاطلاع على النتائج والتقارير */
+        const authorizedStaffList = [
+            { name: "مساعد السعدان", role: "المعلّم المصحّح: أ. مساعد السعدان" },
+            { name: "أ. مساعد السعدان", role: "المعلّم المصحّح: أ. مساعد السعدان" },
+            { name: "عبدالعزيز الفيفي", role: "المعلّم المراجع: أ. عبدالعزيز الفيفي" },
+            { name: "أ. عبدالعزيز الفيفي", role: "المعلّم المراجع: أ. عبدالعزيز الفيفي" }
+        ];
+
+        /* دالة توحيد الحروف العربية لمطابقة الاسم بدقة */
+        function normalizeArabicName(str) {
+            return (str || "")
+                .trim()
+                .replace(/\s+/g, " ")
+                .replace(/[أإآ]/g, "ا")
+                .replace(/ة/g, "ه")
+                .replace(/ى/g, "ي")
+                .replace(/[\u064B-\u065F]/g, "");
+        }
+
+        /* تحويل الأرقام العربية الشرقية (٠١٢٣...) إلى إنجليزية */
+        function normalizeDigits(str) {
+            return (str || "")
+                .trim()
+                .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+                .replace(/\D/g, "");
+        }
+
+        function verifyStudentAccess() {
+            const rawName = document.getElementById("gateNameInput").value.trim();
+            const rawId = normalizeDigits(document.getElementById("gateIdInput").value);
+            const errorBox = document.getElementById("gateErrorMsg");
+
+            if (!rawName) {
+                errorBox.textContent = "⚠️ فضلاً اكتب اسمك أولاً.";
+                errorBox.classList.add("show");
+                document.getElementById("gateNameInput").focus();
+                return;
+            }
+
+            const normInput = normalizeArabicName(rawName);
+
+            /* 1. التحقق هل المدخل هو المصحح أو المراجع */
+            const matchedStaff = authorizedStaffList.find(s => normalizeArabicName(s.name) === normInput);
+            if (matchedStaff) {
+                errorBox.classList.remove("show");
+                openTeacherReportModal(matchedStaff.role);
+                return;
+            }
+
+            /* 2. التحقق من إدخال آخر 4 أرقام من الهوية للطالب */
+            if (!rawId || rawId.length !== 4) {
+                errorBox.textContent = "⚠️ فضلاً أدخل آخر 4 أرقام من رقم هويتك الوطنية.";
+                errorBox.classList.add("show");
+                document.getElementById("gateIdInput").focus();
+                return;
+            }
+
+            /* 3. مطابقة الاسم (ثلاثي أو رباعي) مع آخر 4 أرقام من رقم الهوية لنفس الطالب */
+            const inputWords = normInput.split(" ");
+            const matchedStudent = allowedStudentsList.find(st => {
+                if (!st.id.endsWith(rawId)) return false;
+                const fullNorm = normalizeArabicName(st.name);
+                if (fullNorm === normInput) return true;
+                if (inputWords.length >= 3 && fullNorm.startsWith(normInput)) return true;
+                return false;
+            });
+
+            if (!matchedStudent) {
+                errorBox.textContent = "⛔ عذراً، الاسم أو آخر 4 أرقام من الهوية غير متطابقين! تأكد من البيانات.";
+                errorBox.classList.add("show");
+                return;
+            }
+
+            /* تصفير الاختبار بالكامل عند كل دخول جديد ليبدأ من الصفر */
+            resetExamToZero();
+
+            errorBox.classList.remove("show");
+            studentState.studentName = matchedStudent.name;
+            studentState.studentId = matchedStudent.id;
+            studentState.studentClass = matchedStudent.classSection;
+            studentState.authorized = true;
+
+            document.getElementById("studentNameInput").value = matchedStudent.name;
+            document.getElementById("studentClassInput").value = matchedStudent.classSection;
+            document.getElementById("studentAccessGate").classList.add("hidden");
+
+            saveProgressToLocal();
+            startTimer();
+            showToast(`أهلاً بك يا ${matchedStudent.name} (${matchedStudent.classSection})، بالتوفيق!`);
+        }
+
+        function resetExamToZero() {
+            clearInterval(timerInterval);
+            if (singleQuestionFocus && singleQuestionFocus.active) {
+                exitSingleQuestionMode(false);
+            }
+
+            studentState = {
+                mcq: {},
+                tf: {},
+                submitted: false,
+                authorized: false,
+                studentName: "",
+                studentId: "",
+                studentClass: "",
+                secondsLeft: 120 * 60,
+                soundEnabled: studentState.soundEnabled,
+                lastResultSummary: ""
+            };
+
+            document.body.classList.remove("exam-submitted");
+            document.getElementById("resultModal").classList.remove("open");
+            document.getElementById("unansweredModal").classList.remove("open");
+            document.getElementById("questionMapModal").classList.remove("open");
+
+            const submitBtn = document.getElementById("submitExamBtn");
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = "1";
+                submitBtn.innerHTML = `<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>إنهاء الاختبار وعرض النتيجة</span>`;
+            }
+
+            document.getElementById("headerScoreDisplay").textContent = "25 درجة";
+            document.getElementById("q1ScoreBox").innerHTML = "الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 15";
+            document.getElementById("q2ScoreBox").innerHTML = "الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 10";
+
+            localStorage.removeItem("kifayat_student_only_model_b_v1");
+            renderQuestions();
+            switchToPage("page1", true);
+        }
+
+        function exitAndResetExam() {
+            resetExamToZero();
+            document.getElementById("studentNameInput").value = "";
+            document.getElementById("studentClassInput").value = "";
+            document.getElementById("gateNameInput").value = "";
+            document.getElementById("gateIdInput").value = "";
+            document.getElementById("gateErrorMsg").classList.remove("show");
+            document.getElementById("studentAccessGate").classList.remove("hidden");
+            showToast("تم الخروج وتصفير الاختبار بنجاح");
+        }
+
+        function openTeacherReportModal(staffRoleTitle) {
+            document.getElementById("teacherWelcomeTitle").textContent = `${staffRoleTitle} — تقرير طلاب أول ثانوي (1 / 7)`;
+            const records = JSON.parse(localStorage.getItem("kifayat_records_b") || "{}");
+            const tbody = document.getElementById("teacherReportTableBody");
+            tbody.innerHTML = "";
+
+            allowedStudentsList.forEach((st, index) => {
+                const key = normalizeArabicName(st.name);
+                const rec = records[key];
+                const tr = document.createElement("tr");
+                tr.style.borderBottom = "1px solid #cbd5e1";
+                tr.style.background = index % 2 === 0 ? "#ffffff" : "#f8fafc";
+
+                if (rec) {
+                    tr.innerHTML = `
+                        <td style="padding: 8px; font-weight: 700;">${index + 1}</td>
+                        <td style="padding: 8px; text-align: right; font-weight: 800; color: #0f172a;">${st.name}</td>
+                        <td style="padding: 8px; font-weight: 700;">${st.id}</td>
+                        <td style="padding: 8px;"><span style="background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:12px; font-weight:800; font-size:11.5px;">أتم الاختبار ✓</span></td>
+                        <td style="padding: 8px; font-weight: 800; color: var(--primary);">${rec.score} / 25</td>
+                        <td style="padding: 8px; font-weight: 700;">${rec.grade}</td>
+                        <td style="padding: 8px; font-weight: 700;">${rec.time}</td>
+                    `;
+                } else {
+                    tr.innerHTML = `
+                        <td style="padding: 8px; font-weight: 700;">${index + 1}</td>
+                        <td style="padding: 8px; text-align: right; font-weight: 800; color: #0f172a;">${st.name}</td>
+                        <td style="padding: 8px; font-weight: 700;">${st.id}</td>
+                        <td style="padding: 8px;"><span style="background:#fef3c7; color:#b45309; padding:2px 8px; border-radius:12px; font-weight:800; font-size:11.5px;">لم يختبر بعد</span></td>
+                        <td style="padding: 8px; color: #94a3b8;">—</td>
+                        <td style="padding: 8px; color: #94a3b8;">—</td>
+                        <td style="padding: 8px; color: #94a3b8;">—</td>
+                    `;
+                }
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById("teacherReportModal").classList.add("open");
+        }
+
+        function closeTeacherReportModal() {
+            document.getElementById("teacherReportModal").classList.remove("open");
+            document.getElementById("gateNameInput").value = "";
+        }
+
+        function copyTeacherFullReport() {
+            const records = JSON.parse(localStorage.getItem("kifayat_records_b") || "{}");
+            let report = `📊 تقرير نتائج اختبار الكفايات اللغوية (1) - الوحدتان 1 و 2 - نموذج (ب)\nالصف: الأول الثانوي | الشعبة: 1 / 7\n----------------------------------------\n`;
+            allowedStudentsList.forEach((st, i) => {
+                const rec = records[normalizeArabicName(st.name)];
+                if (rec) {
+                    report += `${i + 1}. ${st.name} (${st.id}) -> الدرجة: ${rec.score}/25 | ${rec.grade} | الزمن: ${rec.time}\n`;
+                } else {
+                    report += `${i + 1}. ${st.name} (${st.id}) -> لم يختبر بعد\n`;
+                }
+            });
+            const ta = document.createElement("textarea");
+            ta.value = report;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                showToast("✅ تم نسخ التقرير الشامل بنجاح!");
+            } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        /* منع اختصارات النسخ والتفتيش */
+        document.addEventListener("keydown", function(e) {
+            if (
+                e.key === "F12" ||
+                (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "i" || e.key === "J" || e.key === "j" || e.key === "C" || e.key === "c")) ||
+                (e.ctrlKey && (e.key === "U" || e.key === "u" || e.key === "S" || e.key === "s"))
+            ) {
+                e.preventDefault();
+            }
+        });
+
+        /* ================= بنك أسئلة نموذج (ب) - الوحدتان الأولى والثانية فقط (25 فقرة) ================= */
+        const rawQuizDataModelB = [
+            // ================= الوحدة الأولى: الكفاية النحوية (10 أسئلة اختيار من متعدد) =================
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (الشاهدان صادقان)، ما إعراب كلمة (الشاهدان) وعلامة إعرابها؟",
+                "ans": "مبتدأ مرفوع وعلامة رفعه الألف لأنه مثنى",
+                "opts": [
+                    "مبتدأ مرفوع وعلامة رفعه الألف لأنه مثنى",
+                    "خبر مرفوع وعلامة رفعه الألف لأنه مثنى",
+                    "مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة",
+                    "فاعل مرفوع وعلامة رفعه الواو"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (كان أبوك ذا مكانةٍ رفيعة)، ما علامة رفع اسم (كان) ونصب خبرها على الترتيب؟",
+                "ans": "الواو والألف لأنهما من الأسماء الخمسة",
+                "opts": [
+                    "الواو والألف لأنهما من الأسماء الخمسة",
+                    "الضمة والفتحة الظاهرتان",
+                    "الألف والياء لأنهما مثنى",
+                    "الواو والكسرة نيابة عن الفتحة"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (إنّ الطبيباتِ ماهراتٌ)، ما إعراب كلمة (الطبيباتِ)؟",
+                "ans": "اسم إنّ منصوب وعلامة نصبه الكسرة نيابةً عن الفتحة",
+                "opts": [
+                    "اسم إنّ منصوب وعلامة نصبه الكسرة نيابةً عن الفتحة",
+                    "اسم إنّ منصوب وعلامة نصبه الفتحة المقدرة",
+                    "خبر إنّ مرفوع وعلامة رفعه الضمة",
+                    "مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (لعلّ المجتهدين فائزون)، ما علامة نصب اسم (لعلّ) ورفع خبرها؟",
+                "ans": "الياء والواو لأنهما جمع مذكر سالم",
+                "opts": [
+                    "الياء والواو لأنهما جمع مذكر سالم",
+                    "الفتحة والضمة الظاهرتان",
+                    "الياء والألف لأنهما مثنى",
+                    "الكسرة والضمة المقدرتان"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "أيٌّ من الحروف الناسخة التالية يفيد (التشبيه)؟",
+                "ans": "كأنّ",
+                "opts": ["كأنّ", "ليت", "لعلّ", "إنّ"]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "ما المعنى الذي يفيده الفعل الناسخ (بات)؟",
+                "ans": "الاستمرار ليلاً",
+                "opts": ["الاستمرار ليلاً", "التحول والتغيّر", "الاستمرار نهاراً", "النفي"]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (لن يرضى الصادقُ بالظلم)، ما إعراب الفعل المضارع (يرضى)؟",
+                "ans": "مضارع منصوب وعلامة نصبه الفتحة المقدرة للتعذر",
+                "opts": [
+                    "مضارع منصوب وعلامة نصبه الفتحة المقدرة للتعذر",
+                    "مضارع مجزوم وعلامة جزمه حذف حرف العلة",
+                    "مضارع منصوب وعلامة نصبه الفتحة الظاهرة",
+                    "مضارع مرفوع وعلامة رفعه الضمة المقدرة"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (الطلاب لم يقصّروا في واجباتهم)، ما علامة جزم الفعل المضارع (يقصّروا)؟",
+                "ans": "حذف النون لأنه من الأفعال الخمسة",
+                "opts": [
+                    "حذف النون لأنه من الأفعال الخمسة",
+                    "السكون الظاهر على آخره",
+                    "حذف حرف العلة لأنه معتل الآخر",
+                    "ثبوت النون لأنه من الأفعال الخمسة"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "عند تحويل جملة (كتب الطالبُ القصيدتين) إلى المبني للمجهول تصبح:",
+                "ans": "كُتبت القصيدتان",
+                "opts": [
+                    "كُتبت القصيدتان",
+                    "كُتبت القصيدتين",
+                    "كَتبت القصيدتان",
+                    "يُكتب القصيدتان"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (يُحترم الصادقون)، ما إعراب كلمة (الصادقون)؟",
+                "ans": "نائب فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم",
+                "opts": [
+                    "نائب فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم",
+                    "فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم",
+                    "مفعول به منصوب وعلامة نصبه الياء",
+                    "نائب فاعل مرفوع وعلامة رفعه الضمة"
+                ]
+            },
+
+            // ================= الوحدة الثانية: الكفاية الإملائية (5 أسئلة اختيار من متعدد) =================
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "ما العرف الكتابي الذي يوضّح للمتعلّم ما سيكتسبه من مهارات ومعارف في بداية الفصل أو الوحدة؟",
+                "ans": "تحديد الأهداف",
+                "opts": [
+                    "تحديد الأهداف",
+                    "التلخيص",
+                    "الرسوم والجداول",
+                    "العناوين الجانبية"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "ما العرف الكتابي الذي يلجأ إليه المؤلف لتنظيم المعلومات الكثيرة وتسهيل مقارنتها بصرياً؟",
+                "ans": "الجداول والرسوم الإيضاحية",
+                "opts": [
+                    "الجداول والرسوم الإيضاحية",
+                    "إبراز الكلمات بالخط المائل",
+                    "البدء بمسافة بادئة للفقرة",
+                    "التعداد الألفبائي"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "ما علامة الترقيم التي تُوضع بين الجمل القصيرة المتصلة المعنى، وبعد المنادى، وبين أقسام الشيء؟",
+                "ans": "الفاصلة (،)",
+                "opts": [
+                    "الفاصلة (،)",
+                    "الفاصلة المنقوطة (؛)",
+                    "النقطة (.)",
+                    "الشرطتان (- -)"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "ما علامة الترقيم التي تُوضع للدلالة على وجود كلام محذوف من النص المقتبس؟",
+                "ans": "علامة الحذف (...)",
+                "opts": [
+                    "علامة الحذف (...)",
+                    "علامتا التنصيص (« »)",
+                    "القوسان (( ))",
+                    "النقطتان الرأسيتان (:)"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "أيٌّ من علامات الترقيم التالية يُوضع بينهما الألفاظ التفسيرية أو الكلمات الأجنبية أو الأرقام وسط الكلام؟",
+                "ans": "القوسان (( ))",
+                "opts": [
+                    "القوسان (( ))",
+                    "الشرطتان (- -)",
+                    "علامة التأثر (!)",
+                    "الفاصلة المنقوطة (؛)"
+                ]
+            },
+
+            // ================= الوحدة الأولى: الكفاية النحوية (6 أسئلة صح وخطأ) =================
+            {
+                "t": "صح وخطأ",
+                "q": "تدخل (كان وأخواتها) على الجملة الفعلية فترفع الفاعل وتنصب المفعول به.",
+                "ans": "خطأ",
+                "opts": ["صح", "خطأ"]
+            },
+            {
+                "t": "صح وخطأ",
+                "q": "الأسماء الخمسة (أب، أخ، حم، فو، ذو) تُرفع بالواو وتُنصب بالألف وتُجر بالياء بشروطها.",
+                "ans": "صح",
+                "opts": ["صح", "خطأ"]
+            },
+            {
+                "t": "صح وخطأ",
+                "q": "الحرف الناسخ (إنّ) يفيد التوكيد، ويدخل على الجملة الاسمية فينصب المبتدأ ويرفع الخبر.",
+                "ans": "صح",
+                "opts": ["صح", "خطأ"]
+            },
+            {
+                "t": "صح وخطأ",
+                "q": "يُجزم الفعل المضارع الصحيح الآخر وعلامة جزمه حذف حرف العلة.",
+                "ans": "خطأ",
+                "opts": ["صح", "خطأ"]
+            },
+            {
+                "t": "صح وخطأ",
+                "q": "الأفعال الخمسة هي كل فعل مضارع اتصلت به ألف الاثنين أو واو الجماعة أو ياء المخاطبة.",
+                "ans": "صح",
+                "opts": ["صح", "خطأ"]
+            },
+            {
+                "t": "صح وخطأ",
+                "q": "إذا كان المفعول به مؤنثاً وأُنيب عن الفاعل في الجملة المبنية للمجهول، وجب تأنيث الفعل (مثل: قُرئت القصةُ).",
+                "ans": "صح",
+                "opts": ["صح", "خطأ"]
+            },
+
+            // ================= الوحدة الثانية: الكفاية الإملائية (4 أسئلة صح وخطأ) =================
+            {
+                "t": "صح وخطأ",
+                "q": "يساعد استخدام (العناوين الرئيسة والجانبية) القارئ على معرفة موضوع كل جزء والبحث السريع عن المعلومة.",
+                "ans": "صح",
+                "opts": ["صح", "خطأ"]
+            },
+            {
+                "t": "صح وخطأ",
+                "q": "إبراز الكلمات ذات الأهمية يكون بتغيير لونها أو حجم خطها أو وضع خط تحتها للفت انتباه القارئ.",
+                "ans": "صح",
+                "opts": ["صح", "خطأ"]
+            },
+            {
+                "t": "صح وخطأ",
+                "q": "تُوضع الفاصلة المنقوطة (؛) في نهاية الجملة التعجبية للدلالة على الدهشة والانفعال.",
+                "ans": "خطأ",
+                "opts": ["صح", "خطأ"]
+            },
+            {
+                "t": "صح وخطأ",
+                "q": "تُوضع الشرطة (-) في أول السطر لفصل كلام المتحاورين والاستغناء عن تكرار أسمائهم في الحوار.",
+                "ans": "صح",
+                "opts": ["صح", "خطأ"]
+            }
+        ];
+
+        function buildBalancedQuestions(data) {
+            const rawMcq = data.filter(item => item.t === "اختر الإجابة الصحيحة");
+            const rawTf = data.filter(item => item.t === "صح وخطأ");
+
+            const mcqOrder = [0, 10, 1, 11, 2, 12, 3, 13, 4, 14, 5, 6, 7, 8, 9];
+
+            const targetPositions = [2, 0, 3, 1, 2, 3, 0, 1, 3, 2, 0, 1, 3, 2, 1];
+
+            const balancedMcq = mcqOrder.map((origIdx, newIdx) => {
+                const item = rawMcq[origIdx];
+                const correctText = item.ans;
+                const distractors = item.opts.filter(o => o !== correctText);
+                const targetPos = targetPositions[newIdx % targetPositions.length];
+
+                const rot = newIdx % distractors.length;
+                const rotatedDistractors = [
+                    ...distractors.slice(rot),
+                    ...distractors.slice(0, rot)
+                ];
+
+                const finalOpts = [];
+                let dIdx = 0;
+                for (let i = 0; i < 4; i++) {
+                    if (i === targetPos) finalOpts.push(correctText);
+                    else finalOpts.push(rotatedDistractors[dIdx++]);
+                }
+
+                return { q: item.q, options: finalOpts, ans: targetPos };
+            });
+
+            const tfOrder = [0, 6, 1, 7, 2, 8, 3, 9, 4, 5];
+            const balancedTf = tfOrder.map(origIdx => ({
+                text: rawTf[origIdx].q,
+                ans: rawTf[origIdx].ans === "صح"
+            }));
+
+            return { balancedMcq, balancedTf };
+        }
+
+        const { balancedMcq: mcqQuestions, balancedTf: tfQuestions } = buildBalancedQuestions(rawQuizDataModelB);
+
+        const themes = [
+            { name: "أخضر زمردي (نموذج ب)", primary: "#047857", light: "#ecfdf5", soft: "#f7fee7", border: "#6ee7b7", accent: "#10b981" },
+            { name: "أزرق ملكي", primary: "#1e40af", light: "#eff6ff", soft: "#f8fafc", border: "#93c5fd", accent: "#3b82f6" },
+            { name: "بنفسجي ملكي", primary: "#6d28d9", light: "#f5f3ff", soft: "#faf5ff", border: "#c4b5fd", accent: "#8b5cf6" },
+            { name: "فيروزي مشرق", primary: "#0e7490", light: "#ecfeff", soft: "#f0f9ff", border: "#67e8f9", accent: "#06b6d4" },
+            { name: "عنابي فاخر", primary: "#9f1239", light: "#fff1f2", soft: "#fff5f5", border: "#fda4af", accent: "#e11d48" },
+            { name: "ذهبي دافئ", primary: "#92400e", light: "#fffbeb", soft: "#fefce8", border: "#fcd34d", accent: "#d97706" },
+            { name: "رمادي أنيق", primary: "#334155", light: "#f1f5f9", soft: "#f8fafc", border: "#94a3b8", accent: "#475569" }
+        ];
+
+        const optionLetters = ["أ", "ب", "ج", "د"];
+
+        let studentState = {
+            mcq: {},
+            tf: {},
+            submitted: false,
+            authorized: false,
+            studentName: "",
+            studentClass: "",
+            secondsLeft: 120 * 60,
+            soundEnabled: true,
+            lastResultSummary: ""
+        };
+
+        let timerInterval = null;
+        let currentActivePageId = "page1";
+        let isSinglePageMode = true;
+
+        function playTone(freq, type = "sine", duration = 0.08) {
+            if (!studentState.soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            studentState.soundEnabled = !studentState.soundEnabled;
+            document.getElementById("soundToggleBtn").textContent = studentState.soundEnabled ? "🔊" : "🔇";
+            showToast(studentState.soundEnabled ? "تم تفعيل الصوت" : "تم كتم الصوت");
+        }
+
+        /* ================= توليد الأسئلة ================= */
+        function renderQuestions() {
+            const grid1 = document.getElementById("mcq-grid-1");
+            const grid2 = document.getElementById("mcq-grid-2");
+            grid1.innerHTML = "";
+            grid2.innerHTML = "";
+
+            mcqQuestions.forEach((item, idx) => {
+                const num = idx + 1;
+                const card = document.createElement("div");
+                card.className = "mcq-item";
+                card.id = `mcq-card-${idx}`;
+
+                let optsHTML = "";
+                item.options.forEach((optText, oIdx) => {
+                    optsHTML += `
+                        <div class="opt" id="mcq-${idx}-opt-${oIdx}" onclick="selectMcqOption(${idx}, ${oIdx})">
+                            <span class="opt-letter">${optionLetters[oIdx]}</span>
+                            <span>${optText}</span>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="mcq-q">
+                        <span class="q-num">${num}</span>
+                        <span>${item.q}</span>
+                    </div>
+                    <div class="mcq-options">${optsHTML}</div>
+                `;
+
+                if (idx < 6) grid1.appendChild(card);
+                else grid2.appendChild(card);
+            });
+
+            const tfList = document.getElementById("tf-list");
+            tfList.innerHTML = "";
+
+            tfQuestions.forEach((item, idx) => {
+                const num = idx + 1;
+                const row = document.createElement("div");
+                row.className = "tf-item";
+                row.id = `tf-card-${idx}`;
+
+                row.innerHTML = `
+                    <div class="tf-text">
+                        <span class="q-num">${num}</span>
+                        <span>${item.text}</span>
+                    </div>
+                    <div class="tf-interactive-btns">
+                        <button type="button" class="tf-btn" id="tf-${idx}-true" onclick="selectTfOption(${idx}, true)">
+                            <span>✓</span> <span>صح</span>
+                        </button>
+                        <button type="button" class="tf-btn" id="tf-${idx}-false" onclick="selectTfOption(${idx}, false)">
+                            <span>✗</span> <span>خطأ</span>
+                        </button>
+                    </div>
+                `;
+                tfList.appendChild(row);
+            });
+
+            restoreSelectionsUI();
+        }
+
+        function selectMcqOption(qIdx, oIdx) {
+            if (!studentState.authorized) return;
+            if (studentState.submitted) {
+                showToast("🔒 الاختبار مغلق بعد التسليم ولا يمكن تعديله أو إعادته.");
+                return;
+            }
+            studentState.mcq[qIdx] = oIdx;
+            playTone(580, "sine", 0.07);
+
+            for (let i = 0; i < 4; i++) {
+                const el = document.getElementById(`mcq-${qIdx}-opt-${i}`);
+                if (el) el.classList.toggle("user-selected", i === oIdx);
+            }
+            const card = document.getElementById(`mcq-card-${qIdx}`);
+            if (card) card.classList.add("answered");
+
+            updateProgress();
+            saveProgressToLocal();
+        }
+
+        function selectTfOption(qIdx, val) {
+            if (!studentState.authorized) return;
+            if (studentState.submitted) {
+                showToast("🔒 الاختبار مغلق بعد التسليم ولا يمكن تعديله أو إعادته.");
+                return;
+            }
+            studentState.tf[qIdx] = val;
+            playTone(640, "sine", 0.07);
+
+            const trueBtn = document.getElementById(`tf-${qIdx}-true`);
+            const falseBtn = document.getElementById(`tf-${qIdx}-false`);
+            if (trueBtn) trueBtn.classList.toggle("selected-true", val === true);
+            if (falseBtn) falseBtn.classList.toggle("selected-false", val === false);
+
+            const card = document.getElementById(`tf-card-${qIdx}`);
+            if (card) card.classList.add("answered");
+
+            updateProgress();
+            saveProgressToLocal();
+        }
+
+        function restoreSelectionsUI() {
+            Object.entries(studentState.mcq).forEach(([qIdx, oIdx]) => {
+                const el = document.getElementById(`mcq-${qIdx}-opt-${oIdx}`);
+                if (el) el.classList.add("user-selected");
+                const card = document.getElementById(`mcq-card-${qIdx}`);
+                if (card) card.classList.add("answered");
+            });
+
+            Object.entries(studentState.tf).forEach(([qIdx, val]) => {
+                const btn = document.getElementById(`tf-${qIdx}-${val ? "true" : "false"}`);
+                if (btn) btn.classList.add(val ? "selected-true" : "selected-false");
+                const card = document.getElementById(`tf-card-${qIdx}`);
+                if (card) card.classList.add("answered");
+            });
+
+            if (studentState.submitted) applyGradingVisuals();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalAnswered = Object.keys(studentState.mcq).length + Object.keys(studentState.tf).length;
+            const totalQuestions = 25;
+            const remaining = totalQuestions - totalAnswered;
+            const percent = Math.round((totalAnswered / totalQuestions) * 100);
+
+            document.getElementById("answeredCountText").textContent = `${totalAnswered} / ${totalQuestions}`;
+            document.getElementById("progressPercentText").textContent = `(${percent}%)`;
+            document.getElementById("progressBarFill").style.width = `${percent}%`;
+
+            const remBadge = document.getElementById("remainingBadge");
+            if (remBadge) {
+                remBadge.textContent = remaining === 0 ? "مكتمل ✓" : `متبقي ${remaining}`;
+                remBadge.style.background = remaining === 0 ? "#16a34a" : "rgba(0,0,0,0.28)";
+            }
+        }
+
+        /* ================= خريطة الأسئلة السريعة والوضع الفردي ================= */
+        function openQuestionMapModal() {
+            const legendContainer = document.getElementById("mapLegendContainer");
+            const mcqGrid = document.getElementById("mapMcqGrid");
+            const tfGrid = document.getElementById("mapTfGrid");
+            mcqGrid.innerHTML = "";
+            tfGrid.innerHTML = "";
+
+            if (studentState.submitted) {
+                let correctTotal = 0;
+                mcqQuestions.forEach((item, idx) => {
+                    const isRight = studentState.mcq[idx] === item.ans;
+                    if (isRight) correctTotal++;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = `map-num-btn ${isRight ? "is-correct" : "is-wrong"}`;
+                    btn.textContent = idx + 1;
+                    btn.onclick = () => jumpFromMap("mcq", idx);
+                    mcqGrid.appendChild(btn);
+                });
+
+                tfQuestions.forEach((item, idx) => {
+                    const isRight = studentState.tf[idx] === item.ans;
+                    if (isRight) correctTotal++;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = `map-num-btn ${isRight ? "is-correct" : "is-wrong"}`;
+                    btn.textContent = idx + 1;
+                    btn.onclick = () => jumpFromMap("tf", idx);
+                    tfGrid.appendChild(btn);
+                });
+
+                const wrongTotal = 25 - correctTotal;
+                legendContainer.innerHTML = `
+                    <span class="legend-item"><span class="legend-dot" style="background:#dcfce7; border:1.5px solid #16a34a;"></span> إجابة صحيحة (${correctTotal})</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#fee2e2; border:1.5px solid #ef4444;"></span> إجابة خاطئة (${wrongTotal})</span>
+                `;
+            } else {
+                const mcqCount = Object.keys(studentState.mcq).length;
+                const tfCount = Object.keys(studentState.tf).length;
+                const totalAns = mcqCount + tfCount;
+
+                legendContainer.innerHTML = `
+                    <span class="legend-item"><span class="legend-dot" style="background:#dcfce7; border:1.5px solid #16a34a;"></span> مُجاب (${totalAns})</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#fef3c7; border:1.5px solid #f59e0b;"></span> غير مُجاب (${25 - totalAns})</span>
+                `;
+
+                mcqQuestions.forEach((_, idx) => {
+                    const isAns = studentState.mcq[idx] !== undefined;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = `map-num-btn ${isAns ? "is-answered" : "is-unanswered"}`;
+                    btn.textContent = idx + 1;
+                    btn.onclick = () => jumpFromMap("mcq", idx);
+                    mcqGrid.appendChild(btn);
+                });
+
+                tfQuestions.forEach((_, idx) => {
+                    const isAns = studentState.tf[idx] !== undefined;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = `map-num-btn ${isAns ? "is-answered" : "is-unanswered"}`;
+                    btn.textContent = idx + 1;
+                    btn.onclick = () => jumpFromMap("tf", idx);
+                    tfGrid.appendChild(btn);
+                });
+            }
+
+            document.getElementById("questionMapModal").classList.add("open");
+        }
+
+        function closeQuestionMapModal() {
+            document.getElementById("questionMapModal").classList.remove("open");
+        }
+
+        function jumpFromMap(type, idx) {
+            closeQuestionMapModal();
+            focusSingleQuestion(type, idx);
+        }
+
+        let singleQuestionFocus = { active: false, globalIndex: 0 };
+
+        function focusSingleQuestion(type, idx) {
+            const globalIndex = type === "mcq" ? idx : (15 + idx);
+            showSingleQuestionByGlobalIndex(globalIndex);
+        }
+
+        function showSingleQuestionByGlobalIndex(gIdx) {
+            if (gIdx < 0) gIdx = 0;
+            if (gIdx > 24) gIdx = 24;
+
+            singleQuestionFocus.active = true;
+            singleQuestionFocus.globalIndex = gIdx;
+
+            const isMcq = gIdx < 15;
+            const localIdx = isMcq ? gIdx : (gIdx - 15);
+            const targetId = isMcq ? `mcq-card-${localIdx}` : `tf-card-${localIdx}`;
+            const targetEl = document.getElementById(targetId);
+            if (!targetEl) return;
+
+            const wrapper = document.getElementById("pagesWrapper");
+            wrapper.classList.add("single-question-mode");
+
+            document.querySelectorAll(".a4-page").forEach(p => p.classList.remove("active-focus-page"));
+            document.querySelectorAll(".mcq-item, .tf-item").forEach(q => q.classList.remove("active-single-q"));
+
+            const parentPage = targetEl.closest(".a4-page");
+            if (parentPage) {
+                parentPage.classList.add("active-focus-page");
+                renderSingleQNavBar(parentPage.id, gIdx);
+            }
+
+            targetEl.classList.add("active-single-q");
+
+            const showAllBtn = document.getElementById("showAllQuestionsBtn");
+            if (showAllBtn) showAllBtn.style.display = "inline-flex";
+
+            window.scrollTo({ top: 0, behavior: "auto" });
+        }
+
+        function renderSingleQNavBar(pageId, gIdx) {
+            const navBar = document.getElementById(`singleQNav-${pageId}`);
+            if (!navBar) return;
+
+            const isMcq = gIdx < 15;
+            const label = isMcq
+                ? `السؤال الأول (اختيار من متعدد): فقرة ${gIdx + 1} من 15`
+                : `السؤال الثاني (صح أم خطأ): فقرة ${gIdx - 14} من 10`;
+
+            const prevDisabled = gIdx === 0 ? "disabled style='opacity:0.45;cursor:not-allowed;'" : "";
+            const nextText = gIdx === 24 ? "إنهاء ومراجعة الأسئلة ✓" : "السؤال التالي ⬅";
+            const nextAction = gIdx === 24 ? "openQuestionMapModal()" : `showSingleQuestionByGlobalIndex(${gIdx + 1})`;
+
+            navBar.innerHTML = `
+                <button type="button" class="page-step-btn" ${prevDisabled} onclick="showSingleQuestionByGlobalIndex(${gIdx - 1})">➡ السابق</button>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                    <span class="single-q-counter">${label}</span>
+                    <button type="button" class="page-step-btn btn-exit-focus" style="font-size:11px;padding:2px 10px;" onclick="exitSingleQuestionMode(true)">عرض جميع الأسئلة</button>
+                </div>
+                <button type="button" class="page-step-btn next-btn" onclick="${nextAction}">${nextText}</button>
+            `;
+        }
+
+        function exitSingleQuestionMode(notify = false) {
+            singleQuestionFocus.active = false;
+            const wrapper = document.getElementById("pagesWrapper");
+            wrapper.classList.remove("single-question-mode");
+            document.querySelectorAll(".a4-page").forEach(p => p.classList.remove("active-focus-page"));
+            document.querySelectorAll(".mcq-item, .tf-item").forEach(q => q.classList.remove("active-single-q"));
+
+            const showAllBtn = document.getElementById("showAllQuestionsBtn");
+            if (showAllBtn) showAllBtn.style.display = "none";
+
+            switchToPage(currentActivePageId, true);
+            if (notify) showToast("تمت العودة لعرض جميع الأسئلة");
+        }
+
+        /* ================= التحقق من البيانات والتصحيح الآلي ================= */
+        function submitExam(forceSubmit = false) {
+            const nameInput = document.getElementById("studentNameInput");
+            const classInput = document.getElementById("studentClassInput");
+            const sName = nameInput.value.trim();
+            const sClass = classInput.value.trim();
+
+            if (!sName || !sClass) {
+                if (singleQuestionFocus.active) exitSingleQuestionMode(false);
+                switchToPage("page1", true);
+                setTimeout(() => {
+                    if (!sName) nameInput.focus();
+                    else classInput.focus();
+                }, 150);
+                showToast("⚠️ فضلاً اكتب اسمك الثلاثي وشعبتك أولاً قبل تسليم الاختبار!");
+                return;
+            }
+
+            if (!studentState.submitted && !forceSubmit) {
+                const unansweredMcq = [];
+                mcqQuestions.forEach((_, idx) => {
+                    if (studentState.mcq[idx] === undefined) unansweredMcq.push(idx);
+                });
+
+                const unansweredTf = [];
+                tfQuestions.forEach((_, idx) => {
+                    if (studentState.tf[idx] === undefined) unansweredTf.push(idx);
+                });
+
+                const totalMissing = unansweredMcq.length + unansweredTf.length;
+                if (totalMissing > 0) {
+                    showUnansweredModal(unansweredMcq, unansweredTf);
+                    return;
+                }
+            }
+
+            studentState.submitted = true;
+            document.body.classList.add("exam-submitted");
+            clearInterval(timerInterval);
+
+            const { q1Score, q2Score, totalScore } = applyGradingVisuals();
+
+            const elapsedSeconds = (120 * 60) - studentState.secondsLeft;
+            const mins = Math.floor(elapsedSeconds / 60);
+            const secs = elapsedSeconds % 60;
+            const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            const pct = Math.round((totalScore / 25) * 100);
+            let gradeText = "";
+            let emoji = "🏆";
+            if (pct >= 90) { gradeText = "ممتاز مرتفع 🌟"; emoji = "🏆"; }
+            else if (pct >= 80) { gradeText = "جيد جداً 👏"; emoji = "🥇"; }
+            else if (pct >= 70) { gradeText = "جيد 👍"; emoji = "🎖️"; }
+            else if (pct >= 60) { gradeText = "مقبول ✓"; emoji = "📘"; }
+            else { gradeText = "يحتاج إلى مراجعة 💪"; emoji = "📝"; }
+
+            const normName = normalizeArabicName(sName);
+            const completedRecords = JSON.parse(localStorage.getItem("kifayat_records_b") || "{}");
+            completedRecords[normName] = {
+                name: sName,
+                id: studentState.studentId || "",
+                classSection: sClass,
+                score: totalScore,
+                q1: q1Score,
+                q2: q2Score,
+                pct: pct,
+                grade: gradeText,
+                time: timeStr
+            };
+            localStorage.setItem("kifayat_records_b", JSON.stringify(completedRecords));
+
+            const submitBtn = document.getElementById("submitExamBtn");
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = "0.65";
+                submitBtn.innerHTML = "<span>🔒 تم تسليم الاختبار وإغلاقه</span>";
+            }
+
+            document.getElementById("headerScoreDisplay").textContent = `${totalScore} / 25 درجة`;
+            document.getElementById("q1ScoreBox").textContent = `الدرجة: ${q1Score} / 15`;
+            document.getElementById("q2ScoreBox").textContent = `الدرجة: ${q2Score} / 10`;
+
+            studentState.lastResultSummary =
+                `📋 نتيجة اختبار الكفايات اللغوية (1) - الوحدتان 1 و 2 - نموذج (ب)\n` +
+                `👤 الاسم: ${sName}\n` +
+                `🏫 الشعبة: ${sClass}\n` +
+                `🎯 الدرجة: ${totalScore} من 25 (${pct}%)\n` +
+                `🏅 التقدير: ${gradeText}\n` +
+                `⏱️ الزمن المستغرق: ${timeStr}`;
+
+            saveProgressToLocal();
+
+            document.getElementById("modalStudentInfo").textContent = `الطالب: ${sName}  |  الشعبة: ${sClass}`;
+            document.getElementById("modalScore").textContent = totalScore;
+            document.getElementById("modalCorrectCount").textContent = totalScore;
+            document.getElementById("modalWrongCount").textContent = 25 - totalScore;
+            document.getElementById("modalTimeTaken").textContent = timeStr;
+            document.getElementById("modalGrade").textContent = `${gradeText} (${pct}%)`;
+            document.getElementById("resultEmoji").textContent = emoji;
+
+            playTone(523.25, "triangle", 0.12);
+            setTimeout(() => playTone(659.25, "triangle", 0.12), 120);
+            setTimeout(() => playTone(783.99, "triangle", 0.25), 240);
+
+            document.getElementById("resultModal").classList.add("open");
+        }
+
+        function showUnansweredModal(unansweredMcq, unansweredTf) {
+            const totalMissing = unansweredMcq.length + unansweredTf.length;
+            document.getElementById("unansweredSummaryText").textContent =
+                `بقي لديك (${totalMissing}) فقرة لم تُجب عنها بعد. اضغط على رقم أي فقرة لعرضها وحلّها مباشرة:`;
+
+            const container = document.getElementById("unansweredListContainer");
+            let html = "";
+
+            if (unansweredMcq.length > 0) {
+                html += `<div class="unanswered-group-title">السؤال الأول (اختيار من متعدد) - متبقي ${unansweredMcq.length}:</div>`;
+                html += `<div class="unanswered-pills">`;
+                unansweredMcq.forEach(idx => {
+                    html += `<button type="button" class="q-jump-pill" onclick="jumpToQuestion('mcq', ${idx})">فقرة (${idx + 1})</button>`;
+                });
+                html += `</div>`;
+            }
+
+            if (unansweredTf.length > 0) {
+                html += `<div class="unanswered-group-title">السؤال الثاني (صح أم خطأ) - متبقي ${unansweredTf.length}:</div>`;
+                html += `<div class="unanswered-pills">`;
+                unansweredTf.forEach(idx => {
+                    html += `<button type="button" class="q-jump-pill" onclick="jumpToQuestion('tf', ${idx})">فقرة (${idx + 1})</button>`;
+                });
+                html += `</div>`;
+            }
+
+            container.innerHTML = html;
+            document.getElementById("unansweredModal").classList.add("open");
+        }
+
+        function closeUnansweredModal() {
+            document.getElementById("unansweredModal").classList.remove("open");
+        }
+
+        function jumpToQuestion(type, idx) {
+            closeUnansweredModal();
+            focusSingleQuestion(type, idx);
+        }
+
+        function confirmForceSubmit() {
+            closeUnansweredModal();
+            submitExam(true);
+        }
+
+        function applyGradingVisuals() {
+            let q1Score = 0;
+            let q2Score = 0;
+
+            mcqQuestions.forEach((item, idx) => {
+                const card = document.getElementById(`mcq-card-${idx}`);
+                const correctEl = document.getElementById(`mcq-${idx}-opt-${item.ans}`);
+                if (correctEl) correctEl.classList.add("graded-correct");
+
+                const userAns = studentState.mcq[idx];
+                if (userAns !== undefined && userAns === item.ans) {
+                    q1Score++;
+                    if (card) card.classList.remove("card-wrong");
+                } else {
+                    if (card) card.classList.add("card-wrong");
+                    if (userAns !== undefined) {
+                        const wrongEl = document.getElementById(`mcq-${idx}-opt-${userAns}`);
+                        if (wrongEl) wrongEl.classList.add("user-wrong");
+                    }
+                }
+            });
+
+            tfQuestions.forEach((item, idx) => {
+                const card = document.getElementById(`tf-card-${idx}`);
+                const correctBtn = document.getElementById(`tf-${idx}-${item.ans ? "true" : "false"}`);
+                if (correctBtn) correctBtn.classList.add("graded-correct-tf");
+
+                const userAns = studentState.tf[idx];
+                if (userAns !== undefined && userAns === item.ans) {
+                    q2Score++;
+                    if (card) card.classList.remove("card-wrong");
+                } else {
+                    if (card) card.classList.add("card-wrong");
+                    if (userAns !== undefined) {
+                        const wrongBtn = document.getElementById(`tf-${idx}-${userAns ? "true" : "false"}`);
+                        if (wrongBtn) wrongBtn.classList.add("user-wrong-tf");
+                    }
+                }
+            });
+
+            return { q1Score, q2Score, totalScore: q1Score + q2Score };
+        }
+
+        function copyResultForTeacher() {
+            const text = studentState.lastResultSummary;
+            if (!text) return;
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast("✅ تم نسخ النتيجة بنجاح! الصقها الآن وأرسلها لمعلمك.");
+            } catch (err) {
+                showToast("حدث خطأ أثناء النسخ، يمكنك تصوير الشاشة وإرسالها للمعلم.");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function closeModal() { document.getElementById("resultModal").classList.remove("open"); }
+
+        function closeModalAndReview() {
+            closeModal();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast("الأخضر يوضح الإجابة الصحيحة، والأحمر يوضح الخطأ.");
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                if (studentState.submitted) { clearInterval(timerInterval); return; }
+                if (studentState.secondsLeft > 0) {
+                    studentState.secondsLeft--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    showToast("انتهى وقت الاختبار! جاري التصحيح الآلي...");
+                    submitExam(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(studentState.secondsLeft / 60);
+            const secs = studentState.secondsLeft % 60;
+            document.getElementById("timerText").textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const badge = document.getElementById("timerDisplay");
+            if (studentState.secondsLeft <= 300) badge.classList.add("warning");
+            else badge.classList.remove("warning");
+        }
+
+        function switchToPage(pageId, scrollTop = true) {
+            if (singleQuestionFocus.active) exitSingleQuestionMode(false);
+            currentActivePageId = pageId;
+            document.querySelectorAll(".a4-page").forEach(p => {
+                p.classList.toggle("active-view", p.id === pageId);
+            });
+            ["page1", "page2", "page3"].forEach(id => {
+                const pill = document.getElementById(`nav-pill-${id}`);
+                if (pill) pill.classList.toggle("active-page-pill", id === pageId);
+            });
+            if (scrollTop) {
+                if (isSinglePageMode) window.scrollTo({ top: 0, behavior: "auto" });
+                else {
+                    const el = document.getElementById(pageId);
+                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+        }
+
+        function toggleAllPagesView() {
+            if (singleQuestionFocus.active) exitSingleQuestionMode(false);
+            isSinglePageMode = !isSinglePageMode;
+            const wrapper = document.getElementById("pagesWrapper");
+            const btn = document.getElementById("toggleAllPagesBtn");
+            if (isSinglePageMode) {
+                wrapper.classList.add("single-page-view");
+                btn.textContent = "عرض الكل";
+                switchToPage(currentActivePageId, true);
+                showToast("وضع التنقل السريع (صفحة بصفحة)");
+            } else {
+                wrapper.classList.remove("single-page-view");
+                btn.textContent = "صفحة واحدة";
+                showToast("تم عرض جميع الصفحات الثلاث معاً");
+            }
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+            if (singleQuestionFocus.active) {
+                if (e.key === "ArrowLeft" && singleQuestionFocus.globalIndex < 24) {
+                    showSingleQuestionByGlobalIndex(singleQuestionFocus.globalIndex + 1);
+                } else if (e.key === "ArrowRight" && singleQuestionFocus.globalIndex > 0) {
+                    showSingleQuestionByGlobalIndex(singleQuestionFocus.globalIndex - 1);
+                }
+                return;
+            }
+            const order = ["page1", "page2", "page3"];
+            const idx = order.indexOf(currentActivePageId);
+            if (e.key === "ArrowLeft" && idx < order.length - 1) switchToPage(order[idx + 1]);
+            else if (e.key === "ArrowRight" && idx > 0) switchToPage(order[idx - 1]);
+        });
+
+        function renderThemes() {
+            const picker = document.getElementById("themePicker");
+            themes.forEach((theme, index) => {
+                const dot = document.createElement("button");
+                dot.className = "theme-dot" + (index === 0 ? " active" : "");
+                dot.style.backgroundColor = theme.primary;
+                dot.title = theme.name;
+                dot.onclick = () => applyTheme(index);
+                picker.appendChild(dot);
+            });
+        }
+
+        function applyTheme(index) {
+            const theme = themes[index];
+            const root = document.documentElement;
+            root.style.setProperty("--primary", theme.primary);
+            root.style.setProperty("--primary-light", theme.light);
+            root.style.setProperty("--primary-soft", theme.soft);
+            root.style.setProperty("--primary-border", theme.border);
+            root.style.setProperty("--accent", theme.accent);
+
+            document.querySelectorAll(".theme-dot").forEach((d, i) => {
+                d.classList.toggle("active", i === index);
+            });
+            localStorage.setItem("kifayat_student_theme_model_b", index);
+        }
+
+        function saveStudentMeta() {
+            studentState.studentName = document.getElementById("studentNameInput").value;
+            studentState.studentClass = document.getElementById("studentClassInput").value;
+            saveProgressToLocal();
+        }
+
+        function saveProgressToLocal() {
+            try {
+                localStorage.setItem("kifayat_student_only_model_b_v1", JSON.stringify(studentState));
+            } catch (e) {}
+        }
+
+        function loadSavedProgress() {
+            try {
+                const saved = localStorage.getItem("kifayat_student_only_model_b_v1");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    studentState = { ...studentState, ...parsed };
+                    document.getElementById("studentNameInput").value = studentState.studentName || "";
+                    document.getElementById("studentClassInput").value = studentState.studentClass || "";
+                }
+            } catch (e) {}
+
+            const savedTheme = localStorage.getItem("kifayat_student_theme_model_b");
+            if (savedTheme !== null) applyTheme(parseInt(savedTheme, 10));
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toastMsg");
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2600);
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderThemes();
+            loadSavedProgress();
+            /* تصفير الجلسة عند فتح أو تحديث الصفحة ليبدأ الاختبار من الصفر عند الدخول */
+            resetExamToZero();
+            document.getElementById("studentAccessGate").classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>
