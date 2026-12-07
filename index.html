@@ -1282,7 +1282,7 @@
     <div class="bottom-progress-bar">
         <div class="progress-info">
             <span>الإنجاز:</span>
-            <span id="answeredCountText" style="color: #6ee7b7;">0 / 40</span>
+            <span id="answeredCountText" style="color: #6ee7b7;">0 / 25</span>
             <span id="progressPercentText" style="color: #fde68a;">(0%)</span>
         </div>
         <div class="progress-track">
@@ -1291,12 +1291,11 @@
         <div class="quick-nav-btns">
             <button class="nav-pill nav-pill-map" onclick="openQuestionMapModal()" title="اضغط على رقم السؤال لعرضه وحده والتنقل السريع">
                 <span>📋 الأسئلة</span>
-                <span id="remainingBadge" style="background: rgba(0,0,0,0.28); padding: 1px 6px; border-radius: 10px; font-size: 11px;">متبقي 40</span>
+                <span id="remainingBadge" style="background: rgba(0,0,0,0.28); padding: 1px 6px; border-radius: 10px; font-size: 11px;">متبقي 25</span>
             </button>
             <button class="nav-pill active-page-pill" id="nav-pill-page1" onclick="switchToPage('page1')">ص 1</button>
             <button class="nav-pill" id="nav-pill-page2" onclick="switchToPage('page2')">ص 2</button>
             <button class="nav-pill" id="nav-pill-page3" onclick="switchToPage('page3')">ص 3</button>
-            <button class="nav-pill" id="nav-pill-page4" onclick="switchToPage('page4')">ص 4</button>
             <button class="nav-pill" id="toggleAllPagesBtn" onclick="toggleAllPagesView()" title="عرض كل الصفحات أو صفحة بصفحة">عرض الكل</button>
         </div>
     </div>
@@ -1312,7 +1311,7 @@
 
             <div class="score-circle-box">
                 <div style="font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">الدرجة النهائية المستحقة</div>
-                <div class="big-score"><span id="modalScore">0</span> <span style="font-size: 22px; color: var(--text-muted);">/ 40</span></div>
+                <div class="big-score"><span id="modalScore">0</span> <span style="font-size: 22px; color: var(--text-muted);">/ 25</span></div>
                 <div class="grade-badge" id="modalGrade">ممتاز</div>
             </div>
 
@@ -1370,14 +1369,14 @@
 
             <div class="map-legend" id="mapLegendContainer">
                 <span class="legend-item"><span class="legend-dot" style="background:#dcfce7; border:1.5px solid #16a34a;"></span> مُجاب (<span id="mapAnsweredNum">0</span>)</span>
-                <span class="legend-item"><span class="legend-dot" style="background:#fef3c7; border:1.5px solid #f59e0b;"></span> غير مُجاب (<span id="mapUnansweredNum">40</span>)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#fef3c7; border:1.5px solid #f59e0b;"></span> غير مُجاب (<span id="mapUnansweredNum">25</span>)</span>
             </div>
 
             <div class="unanswered-list-box" style="background: #f8fafc; border-color: var(--primary-border); max-height: 290px;">
-                <div class="unanswered-group-title" style="color: var(--primary);">السؤال الأول: الاختيار من متعدد (1 - 26)</div>
+                <div class="unanswered-group-title" style="color: var(--primary);">السؤال الأول: الاختيار من متعدد (1 - 15)</div>
                 <div class="map-grid-pills" id="mapMcqGrid"></div>
 
-                <div class="unanswered-group-title" style="color: var(--primary); margin-top: 8px;">السؤال الثاني: الصح والخطأ (1 - 14)</div>
+                <div class="unanswered-group-title" style="color: var(--primary); margin-top: 8px;">السؤال الثاني: الصح والخطأ (1 - 10)</div>
                 <div class="map-grid-pills" id="mapTfGrid"></div>
             </div>
 
@@ -1423,9 +1422,9 @@
                             <table class="info-table">
                                 <tr><td>المادة:</td><td>الكفايات اللغوية (1)</td></tr>
                                 <tr><td>الصف الدراسي:</td><td>الأول الثانوي</td></tr>
-                                <tr><td>الزمن:</td><td>ساعتان</td></tr>
+                                <tr><td>المحتوى:</td><td>الوحدة 1 و 2</td></tr>
                                 <tr><td>النموذج:</td><td>نموذج ( ب )</td></tr>
-                                <tr><td>الدرجة الكلية:</td><td id="headerScoreDisplay">40 درجة</td></tr>
+                                <tr><td>الدرجة الكلية:</td><td id="headerScoreDisplay">25 درجة</td></tr>
                             </table>
                         </div>
                     </header>
@@ -1467,18 +1466,18 @@
 
                     <div class="exam-banner">
                         <span class="badge">نموذج الطلاب ( ب )</span>
-                        <span>✦ اختبار نهاية الفصل الدراسي الأول - الكفايات اللغوية (أول ثانوي) ✦</span>
-                        <span class="badge">40 فقرة</span>
+                        <span>✦ اختبار الوحدتين الأولى والثانية - الكفايات اللغوية (أول ثانوي) ✦</span>
+                        <span class="badge">25 فقرة</span>
                     </div>
 
                     <div class="instructions-bar">
-                        <span>✨ تعليمات: اكتب اسمك وشعبتك أولاً، ثم اختر الإجابة الصحيحة، وبعد الانتهاء اضغط (إنهاء الاختبار) وانسخ نتيجتك للمعلم.</span>
+                        <span>✨ تعليمات: يشمل الاختبار الوحدة الأولى (النحوية) والثانية (الإملائية)، اختر الإجابة الصحيحة ثم اضغط (إنهاء الاختبار).</span>
                         <span style="color: var(--primary);">بالتوفيق</span>
                     </div>
 
                     <div class="question-section-header">
                         <h2>السؤال الأول: اختر الإجابة الصحيحة بالنقر على الخيار المناسب لكل فقرة مما يلي (لكل فقرة درجة واحدة):</h2>
-                        <div class="score-box" id="q1ScoreBox">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 26</div>
+                        <div class="score-box" id="q1ScoreBox">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 15</div>
                     </div>
                 </div>
 
@@ -1487,13 +1486,13 @@
                 <div class="single-q-nav-bar" id="singleQNav-page1"></div>
 
                 <div class="quick-page-switcher">
-                    <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">الصفحة 1 من 4</span>
-                    <button type="button" class="page-step-btn next-btn" onclick="switchToPage('page2')">الصفحة التالية (7 - 16) ⬅</button>
+                    <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">الصفحة 1 من 3</span>
+                    <button type="button" class="page-step-btn next-btn" onclick="switchToPage('page2')">الصفحة التالية (7 - 15) ⬅</button>
                 </div>
 
                 <div class="page-footer-mini">
                     <span>يتبع في الصفحة الثانية ⬅</span>
-                    <span>الصفحة ( 1 ) من ( 4 )</span>
+                    <span>الصفحة ( 1 ) من ( 3 )</span>
                 </div>
             </div>
         </section>
@@ -1504,7 +1503,7 @@
                 <div class="page-top-block">
                     <div class="question-section-header">
                         <h2>تابع السؤال الأول: اختر الإجابة الصحيحة بالنقر على الخيار المناسب لكل فقرة مما يلي:</h2>
-                        <div class="score-box">تابع ( 7 - 16 )</div>
+                        <div class="score-box">تابع ( 7 - 15 )</div>
                     </div>
                 </div>
 
@@ -1514,58 +1513,32 @@
 
                 <div class="quick-page-switcher">
                     <button type="button" class="page-step-btn" onclick="switchToPage('page1')">➡ الصفحة السابقة (1 - 6)</button>
-                    <button type="button" class="page-step-btn next-btn" onclick="switchToPage('page3')">الصفحة التالية (17 - 26) ⬅</button>
+                    <button type="button" class="page-step-btn next-btn" onclick="switchToPage('page3')">السؤال الثاني (صح وخطأ) ⬅</button>
                 </div>
 
                 <div class="page-footer-mini">
                     <span>يتبع في الصفحة الثالثة ⬅</span>
-                    <span>الصفحة ( 2 ) من ( 4 )</span>
+                    <span>الصفحة ( 2 ) من ( 3 )</span>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== الصفحة الثالثة ==================== -->
+        <!-- ==================== الصفحة الثالثة (السؤال الثاني: 10 فقرات صح وخطأ) ==================== -->
         <section class="a4-page" id="page3">
             <div class="page-inner-frame">
                 <div class="page-top-block">
                     <div class="question-section-header">
-                        <h2>تابع السؤال الأول: اختر الإجابة الصحيحة بالنقر على الخيار المناسب لكل فقرة مما يلي:</h2>
-                        <div class="score-box">تابع ( 17 - 26 )</div>
-                    </div>
-                </div>
-
-                <div class="mcq-container" id="mcq-grid-3"></div>
-
-                <div class="single-q-nav-bar" id="singleQNav-page3"></div>
-
-                <div class="quick-page-switcher">
-                    <button type="button" class="page-step-btn" onclick="switchToPage('page2')">➡ الصفحة السابقة (7 - 16)</button>
-                    <button type="button" class="page-step-btn next-btn" onclick="switchToPage('page4')">السؤال الثاني (صح وخطأ) ⬅</button>
-                </div>
-
-                <div class="page-footer-mini">
-                    <span>يتبع في الصفحة الرابعة ⬅</span>
-                    <span>الصفحة ( 3 ) من ( 4 )</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== الصفحة الرابعة ==================== -->
-        <section class="a4-page" id="page4">
-            <div class="page-inner-frame">
-                <div class="page-top-block">
-                    <div class="question-section-header">
                         <h2>السؤال الثاني: اختر (صح ✓) للعبارة الصحيحة، أو (خطأ ✗) للعبارة الخاطئة لكل فقرة مما يلي (لكل فقرة درجة واحدة):</h2>
-                        <div class="score-box" id="q2ScoreBox">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 14</div>
+                        <div class="score-box" id="q2ScoreBox">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 10</div>
                     </div>
                 </div>
 
                 <div class="tf-list" id="tf-list"></div>
 
-                <div class="single-q-nav-bar" id="singleQNav-page4"></div>
+                <div class="single-q-nav-bar" id="singleQNav-page3"></div>
 
                 <div class="quick-page-switcher">
-                    <button type="button" class="page-step-btn" onclick="switchToPage('page3')">➡ الصفحة السابقة (17 - 26)</button>
+                    <button type="button" class="page-step-btn" onclick="switchToPage('page2')">➡ الصفحة السابقة (7 - 15)</button>
                     <button type="button" class="page-step-btn next-btn" style="background: #2563eb; border-color: #2563eb;" onclick="submitExam()">إنهاء الاختبار وعرض النتيجة ✓</button>
                 </div>
 
@@ -1597,7 +1570,7 @@
 
                     <div class="page-footer-mini">
                         <span>نهاية الأسئلة - نموذج (ب)</span>
-                        <span>الصفحة ( 4 ) من ( 4 )</span>
+                        <span>الصفحة ( 3 ) من ( 3 )</span>
                     </div>
                 </div>
             </div>
@@ -1738,9 +1711,9 @@
                 submitBtn.innerHTML = `<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>إنهاء الاختبار وعرض النتيجة</span>`;
             }
 
-            document.getElementById("headerScoreDisplay").textContent = "40 درجة";
-            document.getElementById("q1ScoreBox").innerHTML = "الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 26";
-            document.getElementById("q2ScoreBox").innerHTML = "الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 14";
+            document.getElementById("headerScoreDisplay").textContent = "25 درجة";
+            document.getElementById("q1ScoreBox").innerHTML = "الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 15";
+            document.getElementById("q2ScoreBox").innerHTML = "الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / 10";
 
             localStorage.removeItem("kifayat_student_only_model_b_v1");
             renderQuestions();
@@ -1777,7 +1750,7 @@
                         <td style="padding: 8px; text-align: right; font-weight: 800; color: #0f172a;">${st.name}</td>
                         <td style="padding: 8px; font-weight: 700;">${st.id}</td>
                         <td style="padding: 8px;"><span style="background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:12px; font-weight:800; font-size:11.5px;">أتم الاختبار ✓</span></td>
-                        <td style="padding: 8px; font-weight: 800; color: var(--primary);">${rec.score} / 40</td>
+                        <td style="padding: 8px; font-weight: 800; color: var(--primary);">${rec.score} / 25</td>
                         <td style="padding: 8px; font-weight: 700;">${rec.grade}</td>
                         <td style="padding: 8px; font-weight: 700;">${rec.time}</td>
                     `;
@@ -1805,11 +1778,11 @@
 
         function copyTeacherFullReport() {
             const records = JSON.parse(localStorage.getItem("kifayat_records_b") || "{}");
-            let report = `📊 تقرير نتائج اختبار الكفايات اللغوية (1) - نموذج (ب)\nالصف: الأول الثانوي | الشعبة: 1 / 7\n----------------------------------------\n`;
+            let report = `📊 تقرير نتائج اختبار الكفايات اللغوية (1) - الوحدتان 1 و 2 - نموذج (ب)\nالصف: الأول الثانوي | الشعبة: 1 / 7\n----------------------------------------\n`;
             allowedStudentsList.forEach((st, i) => {
                 const rec = records[normalizeArabicName(st.name)];
                 if (rec) {
-                    report += `${i + 1}. ${st.name} (${st.id}) -> الدرجة: ${rec.score}/40 | ${rec.grade} | الزمن: ${rec.time}\n`;
+                    report += `${i + 1}. ${st.name} (${st.id}) -> الدرجة: ${rec.score}/25 | ${rec.grade} | الزمن: ${rec.time}\n`;
                 } else {
                     report += `${i + 1}. ${st.name} (${st.id}) -> لم يختبر بعد\n`;
                 }
@@ -1975,30 +1948,111 @@
                 "ans": "نائب فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم",
                 "opts": [
                     "نائب فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم",
+        /* ================= بنك أسئلة نموذج (ب) - الوحدتان الأولى والثانية فقط (25 فقرة) ================= */
+        const rawQuizDataModelB = [
+            // ================= الوحدة الأولى: الكفاية النحوية (10 أسئلة اختيار من متعدد) =================
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (الشاهدان صادقان)، ما إعراب كلمة (الشاهدان) وعلامة إعرابها؟",
+                "ans": "مبتدأ مرفوع وعلامة رفعه الألف لأنه مثنى",
+                "opts": [
+                    "مبتدأ مرفوع وعلامة رفعه الألف لأنه مثنى",
+                    "خبر مرفوع وعلامة رفعه الألف لأنه مثنى",
+                    "مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة",
+                    "فاعل مرفوع وعلامة رفعه الواو"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (كان أبوك ذا مكانةٍ رفيعة)، ما علامة رفع اسم (كان) ونصب خبرها على الترتيب؟",
+                "ans": "الواو والألف لأنهما من الأسماء الخمسة",
+                "opts": [
+                    "الواو والألف لأنهما من الأسماء الخمسة",
+                    "الضمة والفتحة الظاهرتان",
+                    "الألف والياء لأنهما مثنى",
+                    "الواو والكسرة نيابة عن الفتحة"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (إنّ الطبيباتِ ماهراتٌ)، ما إعراب كلمة (الطبيباتِ)؟",
+                "ans": "اسم إنّ منصوب وعلامة نصبه الكسرة نيابةً عن الفتحة",
+                "opts": [
+                    "اسم إنّ منصوب وعلامة نصبه الكسرة نيابةً عن الفتحة",
+                    "اسم إنّ منصوب وعلامة نصبه الفتحة المقدرة",
+                    "خبر إنّ مرفوع وعلامة رفعه الضمة",
+                    "مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (لعلّ المجتهدين فائزون)، ما علامة نصب اسم (لعلّ) ورفع خبرها؟",
+                "ans": "الياء والواو لأنهما جمع مذكر سالم",
+                "opts": [
+                    "الياء والواو لأنهما جمع مذكر سالم",
+                    "الفتحة والضمة الظاهرتان",
+                    "الياء والألف لأنهما مثنى",
+                    "الكسرة والضمة المقدرتان"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "أيٌّ من الحروف الناسخة التالية يفيد (التشبيه)؟",
+                "ans": "كأنّ",
+                "opts": ["كأنّ", "ليت", "لعلّ", "إنّ"]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "ما المعنى الذي يفيده الفعل الناسخ (بات)؟",
+                "ans": "الاستمرار ليلاً",
+                "opts": ["الاستمرار ليلاً", "التحول والتغيّر", "الاستمرار نهاراً", "النفي"]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (لن يرضى الصادقُ بالظلم)، ما إعراب الفعل المضارع (يرضى)؟",
+                "ans": "مضارع منصوب وعلامة نصبه الفتحة المقدرة للتعذر",
+                "opts": [
+                    "مضارع منصوب وعلامة نصبه الفتحة المقدرة للتعذر",
+                    "مضارع مجزوم وعلامة جزمه حذف حرف العلة",
+                    "مضارع منصوب وعلامة نصبه الفتحة الظاهرة",
+                    "مضارع مرفوع وعلامة رفعه الضمة المقدرة"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (الطلاب لم يقصّروا في واجباتهم)، ما علامة جزم الفعل المضارع (يقصّروا)؟",
+                "ans": "حذف النون لأنه من الأفعال الخمسة",
+                "opts": [
+                    "حذف النون لأنه من الأفعال الخمسة",
+                    "السكون الظاهر على آخره",
+                    "حذف حرف العلة لأنه معتل الآخر",
+                    "ثبوت النون لأنه من الأفعال الخمسة"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "عند تحويل جملة (كتب الطالبُ القصيدتين) إلى المبني للمجهول تصبح:",
+                "ans": "كُتبت القصيدتان",
+                "opts": [
+                    "كُتبت القصيدتان",
+                    "كُتبت القصيدتين",
+                    "كَتبت القصيدتان",
+                    "يُكتب القصيدتان"
+                ]
+            },
+            {
+                "t": "اختر الإجابة الصحيحة",
+                "q": "في جملة (يُحترم الصادقون)، ما إعراب كلمة (الصادقون)؟",
+                "ans": "نائب فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم",
+                "opts": [
+                    "نائب فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم",
                     "فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم",
                     "مفعول به منصوب وعلامة نصبه الياء",
                     "نائب فاعل مرفوع وعلامة رفعه الضمة"
                 ]
             },
-            {
-                "t": "اختر الإجابة الصحيحة",
-                "q": "أيٌّ من الأفعال الناسخة التالية يفيد (النفي)؟",
-                "ans": "ليس",
-                "opts": ["ليس", "أمسى", "ظلّ", "صار"]
-            },
-            {
-                "t": "اختر الإجابة الصحيحة",
-                "q": "في جملة (الوالدان يربيان أبناءهما على الفضيلة)، ما علامة رفع الفعل المضارع (يربيان)؟",
-                "ans": "ثبوت النون لأنه من الأفعال الخمسة",
-                "opts": [
-                    "ثبوت النون لأنه من الأفعال الخمسة",
-                    "الألف لأنه مثنى",
-                    "الضمة المقدرة على الياء",
-                    "الضمة الظاهرة على النون"
-                ]
-            },
 
-            // ================= أعراف الكتابة وعلامات الترقيم (6 أسئلة جديدة) =================
+            // ================= الوحدة الثانية: الكفاية الإملائية (5 أسئلة اختيار من متعدد) =================
             {
                 "t": "اختر الإجابة الصحيحة",
                 "q": "ما العرف الكتابي الذي يوضّح للمتعلّم ما سيكتسبه من مهارات ومعارف في بداية الفصل أو الوحدة؟",
@@ -2054,55 +2108,8 @@
                     "الفاصلة المنقوطة (؛)"
                 ]
             },
-            {
-                "t": "اختر الإجابة الصحيحة",
-                "q": "ما علامة الترقيم التي تُوضع في نهاية الجملة تامة المعنى أو في نهاية الفقرة؟",
-                "ans": "النقطة (.)",
-                "opts": [
-                    "النقطة (.)",
-                    "الفاصلة (،)",
-                    "النقطتان الرأسيتان (:)",
-                    "علامة الاستفهام (؟)"
-                ]
-            },
 
-            // ================= القرائية والكتابية (4 أسئلة جديدة) =================
-            {
-                "t": "اختر الإجابة الصحيحة",
-                "q": "ما الخطوة الأولى من خطوات القراءة المتعمقة، والتي يقرأ فيها القارئ مطالع الفقرات لتحديد الأفكار الرئيسة؟",
-                "ans": "استطلع",
-                "opts": ["استطلع", "اسأل", "اقرأ", "راجع"]
-            },
-            {
-                "t": "اختر الإجابة الصحيحة",
-                "q": "ما الخطوة الأخيرة من خطوات القراءة المتعمقة، التي يتأكد فيها القارئ من صحة إجاباته واكتمال فهمه للنص؟",
-                "ans": "راجع",
-                "opts": ["راجع", "استطلع", "اقرأ", "اسأل"]
-            },
-            {
-                "t": "اختر الإجابة الصحيحة",
-                "q": "ما المرحلة الكتابية التي يتم فيها إصلاح الأخطاء النحوية والإملائية وتحسين بناء الجمل قبل الإخراج النهائي؟",
-                "ans": "المراجعة والتنقيح",
-                "opts": [
-                    "المراجعة والتنقيح",
-                    "التخطيط للموضوع",
-                    "الكتابة الأولى (المسودة)",
-                    "جمع المعلومات"
-                ]
-            },
-            {
-                "t": "اختر الإجابة الصحيحة",
-                "q": "من استراتيجيات زيادة التركيز والفهم القرائي: (التسميع)، ويُقصد به:",
-                "ans": "إعادة صياغة الأفكار الرئيسة بأسلوب القارئ الخاص للتثبيت",
-                "opts": [
-                    "إعادة صياغة الأفكار الرئيسة بأسلوب القارئ الخاص للتثبيت",
-                    "قراءة النص بصوت مرتفع جداً دون فهم",
-                    "حفظ النص كاملاً دون تلخيص أو تدوين",
-                    "تصفح العناوين الفرعية فقط"
-                ]
-            },
-
-            // ================= النحو (8 أسئلة صح وخطأ جديدة) =================
+            // ================= الوحدة الأولى: الكفاية النحوية (6 أسئلة صح وخطأ) =================
             {
                 "t": "صح وخطأ",
                 "q": "تدخل (كان وأخواتها) على الجملة الفعلية فترفع الفاعل وتنصب المفعول به.",
@@ -2112,12 +2119,6 @@
             {
                 "t": "صح وخطأ",
                 "q": "الأسماء الخمسة (أب، أخ، حم، فو، ذو) تُرفع بالواو وتُنصب بالألف وتُجر بالياء بشروطها.",
-                "ans": "صح",
-                "opts": ["صح", "خطأ"]
-            },
-            {
-                "t": "صح وخطأ",
-                "q": "الفعل الناسخ (أضحى) يفيد اتصاف الاسم بالخبر في وقت الضحى.",
                 "ans": "صح",
                 "opts": ["صح", "خطأ"]
             },
@@ -2145,14 +2146,8 @@
                 "ans": "صح",
                 "opts": ["صح", "خطأ"]
             },
-            {
-                "t": "صح وخطأ",
-                "q": "يُبنى الفعل الأمر للمجهول كما يُبنى الفعل الماضي والمضارع.",
-                "ans": "خطأ",
-                "opts": ["صح", "خطأ"]
-            },
 
-            // ================= أعراف الكتابة وعلامات الترقيم (4 أسئلة صح وخطأ جديدة) =================
+            // ================= الوحدة الثانية: الكفاية الإملائية (4 أسئلة صح وخطأ) =================
             {
                 "t": "صح وخطأ",
                 "q": "يساعد استخدام (العناوين الرئيسة والجانبية) القارئ على معرفة موضوع كل جزء والبحث السريع عن المعلومة.",
@@ -2176,20 +2171,6 @@
                 "q": "تُوضع الشرطة (-) في أول السطر لفصل كلام المتحاورين والاستغناء عن تكرار أسمائهم في الحوار.",
                 "ans": "صح",
                 "opts": ["صح", "خطأ"]
-            },
-
-            // ================= القرائية والكتابية (2 سؤال صح وخطأ جديدة) =================
-            {
-                "t": "صح وخطأ",
-                "q": "من خطوات القراءة المتعمقة الخمس: (استطلع، اسأل، اقرأ، أجب، راجع).",
-                "ans": "صح",
-                "opts": ["صح", "خطأ"]
-            },
-            {
-                "t": "صح وخطأ",
-                "q": "التلخيص الجيد يجب أن يكون أطول من النص الأصلي وأن يتضمن جميع الأمثلة والشواهد التفصيلية.",
-                "ans": "خطأ",
-                "opts": ["صح", "خطأ"]
             }
         ];
 
@@ -2197,17 +2178,9 @@
             const rawMcq = data.filter(item => item.t === "اختر الإجابة الصحيحة");
             const rawTf = data.filter(item => item.t === "صح وخطأ");
 
-            const mcqOrder = [
-                0, 16, 22, 1, 17, 23, 2, 18, 24, 3,
-                19, 25, 4, 20, 5, 21, 6, 7, 8, 9,
-                10, 11, 12, 13, 14, 15
-            ];
+            const mcqOrder = [0, 10, 1, 11, 2, 12, 3, 13, 4, 14, 5, 6, 7, 8, 9];
 
-            const targetPositions = [
-                2, 0, 3, 1, 2, 3, 0, 1, 3, 2,
-                0, 1, 3, 2, 0, 1, 2, 3, 1, 2,
-                0, 1, 3, 2, 0, 3
-            ];
+            const targetPositions = [2, 0, 3, 1, 2, 3, 0, 1, 3, 2, 0, 1, 3, 2, 1];
 
             const balancedMcq = mcqOrder.map((origIdx, newIdx) => {
                 const item = rawMcq[origIdx];
@@ -2231,7 +2204,7 @@
                 return { q: item.q, options: finalOpts, ans: targetPos };
             });
 
-            const tfOrder = [0, 8, 12, 1, 9, 13, 2, 10, 3, 11, 4, 5, 6, 7];
+            const tfOrder = [0, 6, 1, 7, 2, 8, 3, 9, 4, 5];
             const balancedTf = tfOrder.map(origIdx => ({
                 text: rawTf[origIdx].q,
                 ans: rawTf[origIdx].ans === "صح"
@@ -2298,10 +2271,8 @@
         function renderQuestions() {
             const grid1 = document.getElementById("mcq-grid-1");
             const grid2 = document.getElementById("mcq-grid-2");
-            const grid3 = document.getElementById("mcq-grid-3");
             grid1.innerHTML = "";
             grid2.innerHTML = "";
-            grid3.innerHTML = "";
 
             mcqQuestions.forEach((item, idx) => {
                 const num = idx + 1;
@@ -2318,6 +2289,18 @@
                         </div>
                     `;
                 });
+
+                card.innerHTML = `
+                    <div class="mcq-q">
+                        <span class="q-num">${num}</span>
+                        <span>${item.q}</span>
+                    </div>
+                    <div class="mcq-options">${optsHTML}</div>
+                `;
+
+                if (idx < 6) grid1.appendChild(card);
+                else grid2.appendChild(card);
+            });
 
                 card.innerHTML = `
                     <div class="mcq-q">
@@ -2423,7 +2406,7 @@
 
         function updateProgress() {
             const totalAnswered = Object.keys(studentState.mcq).length + Object.keys(studentState.tf).length;
-            const totalQuestions = 40;
+            const totalQuestions = 25;
             const remaining = totalQuestions - totalAnswered;
             const percent = Math.round((totalAnswered / totalQuestions) * 100);
 
@@ -2461,19 +2444,19 @@
 
                 tfQuestions.forEach((item, idx) => {
                     const isRight = studentState.tf[idx] === item.ans;
-                    if (isRight) correctTotal++;
-                    const btn = document.createElement("button");
-                    btn.type = "button";
-                    btn.className = `map-num-btn ${isRight ? "is-correct" : "is-wrong"}`;
-                    btn.textContent = idx + 1;
-                    btn.onclick = () => jumpFromMap("tf", idx);
-                    tfGrid.appendChild(btn);
-                });
-
-                const wrongTotal = 40 - correctTotal;
+                const wrongTotal = 25 - correctTotal;
                 legendContainer.innerHTML = `
                     <span class="legend-item"><span class="legend-dot" style="background:#dcfce7; border:1.5px solid #16a34a;"></span> إجابة صحيحة (${correctTotal})</span>
                     <span class="legend-item"><span class="legend-dot" style="background:#fee2e2; border:1.5px solid #ef4444;"></span> إجابة خاطئة (${wrongTotal})</span>
+                `;
+            } else {
+                const mcqCount = Object.keys(studentState.mcq).length;
+                const tfCount = Object.keys(studentState.tf).length;
+                const totalAns = mcqCount + tfCount;
+
+                legendContainer.innerHTML = `
+                    <span class="legend-item"><span class="legend-dot" style="background:#dcfce7; border:1.5px solid #16a34a;"></span> مُجاب (${totalAns})</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#fef3c7; border:1.5px solid #f59e0b;"></span> غير مُجاب (${25 - totalAns})</span>
                 `;
             } else {
                 const mcqCount = Object.keys(studentState.mcq).length;
@@ -2521,19 +2504,19 @@
         let singleQuestionFocus = { active: false, globalIndex: 0 };
 
         function focusSingleQuestion(type, idx) {
-            const globalIndex = type === "mcq" ? idx : (26 + idx);
+            const globalIndex = type === "mcq" ? idx : (15 + idx);
             showSingleQuestionByGlobalIndex(globalIndex);
         }
 
         function showSingleQuestionByGlobalIndex(gIdx) {
             if (gIdx < 0) gIdx = 0;
-            if (gIdx > 39) gIdx = 39;
+            if (gIdx > 24) gIdx = 24;
 
             singleQuestionFocus.active = true;
             singleQuestionFocus.globalIndex = gIdx;
 
-            const isMcq = gIdx < 26;
-            const localIdx = isMcq ? gIdx : (gIdx - 26);
+            const isMcq = gIdx < 15;
+            const localIdx = isMcq ? gIdx : (gIdx - 15);
             const targetId = isMcq ? `mcq-card-${localIdx}` : `tf-card-${localIdx}`;
             const targetEl = document.getElementById(targetId);
             if (!targetEl) return;
@@ -2562,14 +2545,14 @@
             const navBar = document.getElementById(`singleQNav-${pageId}`);
             if (!navBar) return;
 
-            const isMcq = gIdx < 26;
+            const isMcq = gIdx < 15;
             const label = isMcq
-                ? `السؤال الأول (اختيار من متعدد): فقرة ${gIdx + 1} من 26`
-                : `السؤال الثاني (صح أم خطأ): فقرة ${gIdx - 25} من 14`;
+                ? `السؤال الأول (اختيار من متعدد): فقرة ${gIdx + 1} من 15`
+                : `السؤال الثاني (صح أم خطأ): فقرة ${gIdx - 14} من 10`;
 
             const prevDisabled = gIdx === 0 ? "disabled style='opacity:0.45;cursor:not-allowed;'" : "";
-            const nextText = gIdx === 39 ? "إنهاء ومراجعة الأسئلة ✓" : "السؤال التالي ⬅";
-            const nextAction = gIdx === 39 ? "openQuestionMapModal()" : `showSingleQuestionByGlobalIndex(${gIdx + 1})`;
+            const nextText = gIdx === 24 ? "إنهاء ومراجعة الأسئلة ✓" : "السؤال التالي ⬅";
+            const nextAction = gIdx === 24 ? "openQuestionMapModal()" : `showSingleQuestionByGlobalIndex(${gIdx + 1})`;
 
             navBar.innerHTML = `
                 <button type="button" class="page-step-btn" ${prevDisabled} onclick="showSingleQuestionByGlobalIndex(${gIdx - 1})">➡ السابق</button>
@@ -2642,7 +2625,7 @@
             const secs = elapsedSeconds % 60;
             const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
-            const pct = Math.round((totalScore / 40) * 100);
+            const pct = Math.round((totalScore / 25) * 100);
             let gradeText = "";
             let emoji = "🏆";
             if (pct >= 90) { gradeText = "ممتاز مرتفع 🌟"; emoji = "🏆"; }
@@ -2673,15 +2656,15 @@
                 submitBtn.innerHTML = "<span>🔒 تم تسليم الاختبار وإغلاقه</span>";
             }
 
-            document.getElementById("headerScoreDisplay").textContent = `${totalScore} / 40 درجة`;
-            document.getElementById("q1ScoreBox").textContent = `الدرجة: ${q1Score} / 26`;
-            document.getElementById("q2ScoreBox").textContent = `الدرجة: ${q2Score} / 14`;
+            document.getElementById("headerScoreDisplay").textContent = `${totalScore} / 25 درجة`;
+            document.getElementById("q1ScoreBox").textContent = `الدرجة: ${q1Score} / 15`;
+            document.getElementById("q2ScoreBox").textContent = `الدرجة: ${q2Score} / 10`;
 
             studentState.lastResultSummary =
-                `📋 نتيجة اختبار الكفايات اللغوية (1) - نموذج (ب)\n` +
+                `📋 نتيجة اختبار الكفايات اللغوية (1) - الوحدتان 1 و 2 - نموذج (ب)\n` +
                 `👤 الاسم: ${sName}\n` +
                 `🏫 الشعبة: ${sClass}\n` +
-                `🎯 الدرجة: ${totalScore} من 40 (${pct}%)\n` +
+                `🎯 الدرجة: ${totalScore} من 25 (${pct}%)\n` +
                 `🏅 التقدير: ${gradeText}\n` +
                 `⏱️ الزمن المستغرق: ${timeStr}`;
 
@@ -2690,7 +2673,7 @@
             document.getElementById("modalStudentInfo").textContent = `الطالب: ${sName}  |  الشعبة: ${sClass}`;
             document.getElementById("modalScore").textContent = totalScore;
             document.getElementById("modalCorrectCount").textContent = totalScore;
-            document.getElementById("modalWrongCount").textContent = 40 - totalScore;
+            document.getElementById("modalWrongCount").textContent = 25 - totalScore;
             document.getElementById("modalTimeTaken").textContent = timeStr;
             document.getElementById("modalGrade").textContent = `${gradeText} (${pct}%)`;
             document.getElementById("resultEmoji").textContent = emoji;
@@ -2846,7 +2829,7 @@
             document.querySelectorAll(".a4-page").forEach(p => {
                 p.classList.toggle("active-view", p.id === pageId);
             });
-            ["page1", "page2", "page3", "page4"].forEach(id => {
+            ["page1", "page2", "page3"].forEach(id => {
                 const pill = document.getElementById(`nav-pill-${id}`);
                 if (pill) pill.classList.toggle("active-page-pill", id === pageId);
             });
@@ -2872,21 +2855,21 @@
             } else {
                 wrapper.classList.remove("single-page-view");
                 btn.textContent = "صفحة واحدة";
-                showToast("تم عرض جميع الصفحات الأربع معاً");
+                showToast("تم عرض جميع الصفحات الثلاث معاً");
             }
         }
 
         document.addEventListener("keydown", function(e) {
             if (document.activeElement && document.activeElement.tagName === "INPUT") return;
             if (singleQuestionFocus.active) {
-                if (e.key === "ArrowLeft" && singleQuestionFocus.globalIndex < 39) {
+                if (e.key === "ArrowLeft" && singleQuestionFocus.globalIndex < 24) {
                     showSingleQuestionByGlobalIndex(singleQuestionFocus.globalIndex + 1);
                 } else if (e.key === "ArrowRight" && singleQuestionFocus.globalIndex > 0) {
                     showSingleQuestionByGlobalIndex(singleQuestionFocus.globalIndex - 1);
                 }
                 return;
             }
-            const order = ["page1", "page2", "page3", "page4"];
+            const order = ["page1", "page2", "page3"];
             const idx = order.indexOf(currentActivePageId);
             if (e.key === "ArrowLeft" && idx < order.length - 1) switchToPage(order[idx + 1]);
             else if (e.key === "ArrowRight" && idx > 0) switchToPage(order[idx - 1]);
