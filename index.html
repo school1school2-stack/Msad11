@@ -1192,10 +1192,10 @@
         <div class="gate-card">
             <div class="result-header-icon">🔒</div>
             <h2 class="result-title">بوابة دخول الاختبار - نموذج (ب)</h2>
-            <p class="result-student-name" style="margin-bottom: 14px;">أدخل اسمك وآخر 4 أرقام من رقم هويتك الوطنية للتحقق والدخول:</p>
+            <p class="result-student-name" style="margin-bottom: 14px;">للطالب: أدخل اسمك وآخر 4 أرقام من هويتك الوطنية.<br>للمصحح أو المراجع: أدخل اسمك فقط لعرض النتائج والتقارير.</p>
             
-            <input type="text" id="gateNameInput" class="gate-input" placeholder="اكتب اسمك الثلاثي أو الرباعي هنا..." onkeydown="if(event.key==='Enter') document.getElementById('gateIdInput').focus()">
-            <input type="tel" id="gateIdInput" class="gate-input" inputmode="numeric" maxlength="4" placeholder="أدخل آخر 4 أرقام من الهوية..." onkeydown="if(event.key==='Enter') verifyStudentAccess()">
+            <input type="text" id="gateNameInput" class="gate-input" placeholder="اكتب اسمك هنا..." onkeydown="if(event.key==='Enter') verifyStudentAccess()">
+            <input type="tel" id="gateIdInput" class="gate-input" inputmode="numeric" maxlength="4" placeholder="آخر 4 أرقام من الهوية (للطلاب فقط)..." onkeydown="if(event.key==='Enter') verifyStudentAccess()">
             
             <div class="gate-error" id="gateErrorMsg">⛔ عذراً، البيانات المدخلة غير صحيحة!</div>
             
